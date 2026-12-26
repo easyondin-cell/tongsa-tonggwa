@@ -1,0 +1,1314 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="2022 개정 통합사회·통합과학·한국사 공식 기출 복습 RPG (비영리 무료 학습 샘플)" />
+<title>통사·통과·한국사 60제</title>
+<style>
+  /* ───────────── 밝은 크림 · 파스텔 판타지 톤 ───────────── */
+  :root {
+    color-scheme: light dark;
+    --font-title: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --bg: #FBF5E9;
+    --glow1: rgba(129, 140, 248, .22);
+    --glow2: rgba(45, 212, 191, .20);
+    --glow3: rgba(251, 191, 36, .14);
+    --card: #FFFFFF;
+    --card-2: #F7F3EA;
+    --ink: #221E4F;
+    --ink-2: #4A4670;
+    --muted: #6C6890;
+    --line: #E7DFCE;
+    --indigo: #4F46E5;
+    --indigo-deep: #3730A3;
+    --indigo-soft: #ECEBFF;
+    --on-indigo: #FFFFFF;
+    --mint: #2DD4BF;
+    --mint-deep: #0F766E;
+    --mint-soft: #D5FBF1;
+    --coral: #E11D48;
+    --coral-soft: #FFE4E9;
+    --gold: #F59E0B;
+    --gold-soft: #FEF3C7;
+    --gold-deep: #92400E;
+    --shadow: 0 10px 26px rgba(55, 48, 163, .10);
+    --shadow-sm: 0 3px 10px rgba(55, 48, 163, .08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131129;
+      --glow1: rgba(99, 102, 241, .30);
+      --glow2: rgba(20, 184, 166, .22);
+      --glow3: rgba(251, 191, 36, .10);
+      --card: #1E1B47;
+      --card-2: #272356;
+      --ink: #F3F2FF;
+      --ink-2: #C9C6EA;
+      --muted: #A4A1C9;
+      --line: #353168;
+      --indigo: #8B92FF;
+      --indigo-deep: #C7CBFF;
+      --indigo-soft: #2C2A66;
+      --on-indigo: #14123A;
+      --mint: #2DD4BF;
+      --mint-deep: #5EEAD4;
+      --mint-soft: #14403F;
+      --coral: #FB7185;
+      --coral-soft: #4A1F31;
+      --gold: #FBBF24;
+      --gold-soft: #43340E;
+      --gold-deep: #FDE68A;
+      --shadow: 0 10px 26px rgba(0, 0, 0, .35);
+      --shadow-sm: 0 3px 10px rgba(0, 0, 0, .3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 6% 0%, var(--glow1), transparent 44%),
+      radial-gradient(circle at 100% 10%, var(--glow2), transparent 42%),
+      radial-gradient(circle at 50% 105%, var(--glow3), transparent 46%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  [hidden] { display: none !important; }
+  #app { max-width: 520px; margin: 0 auto; min-height: 100vh; position: relative; }
+  .view { padding: 14px 16px calc(30px + env(safe-area-inset-bottom)); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* ───────────── 홈 ───────────── */
+  .hero {
+    position: relative; overflow: hidden;
+    background: var(--card); border: 1px solid var(--line); border-radius: 28px;
+    padding: 20px 18px 18px; box-shadow: var(--shadow);
+  }
+  .hero::before {
+    content: ""; position: absolute; right: -60px; top: -70px; width: 210px; height: 210px; border-radius: 50%;
+    background: radial-gradient(circle, var(--mint-soft), transparent 68%); pointer-events: none;
+  }
+  .hero::after {
+    content: ""; position: absolute; left: -70px; bottom: -90px; width: 190px; height: 190px; border-radius: 50%;
+    background: radial-gradient(circle, var(--indigo-soft), transparent 68%); pointer-events: none;
+  }
+  .hero > * { position: relative; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px; background: var(--indigo-soft); color: var(--indigo-deep);
+  }
+  .tag.mint { background: var(--mint-soft); color: var(--mint-deep); }
+  .tag.gold { background: var(--gold-soft); color: var(--gold-deep); }
+  .hero h1 {
+    font-family: var(--font-title); font-weight: 800; font-size: 31px; line-height: 1.15;
+    margin: 12px 0 4px; color: var(--indigo-deep); letter-spacing: -.5px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero h1 svg { flex: none; }
+  .hero .lead { margin: 0; color: var(--ink-2); font-size: 14.5px; word-break: keep-all; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .stat {
+    background: var(--card-2); border-radius: 16px; padding: 10px 8px; text-align: center; border: 1px solid var(--line);
+  }
+  .stat b { display: block; font-family: var(--font-title); font-weight: 800; font-size: 24px; line-height: 1.1; color: var(--ink); }
+  .stat span { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat .grade-s { color: var(--gold); }
+  .prog-wrap { margin-top: 14px; }
+  .prog-top { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); font-weight: 700; margin-bottom: 6px; }
+  .bar { height: 12px; border-radius: 999px; background: var(--indigo-soft); overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--mint), var(--indigo)); transition: width .5s ease; }
+
+  .menu { margin-top: 16px; display: grid; gap: 10px; }
+  .big-btn {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    padding: 15px 16px; border-radius: 22px; border: 0; background: var(--indigo); color: var(--on-indigo);
+    box-shadow: 0 8px 18px rgba(79, 70, 229, .30); transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .big-btn:active { transform: scale(.975); }
+  .big-btn .ic { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,255,255,.20); }
+  .big-btn .tx { flex: 1; min-width: 0; }
+  .big-btn .tx b { display: block; font-family: var(--font-title); font-weight: 800; font-size: 20px; line-height: 1.2; }
+  .big-btn .tx small { display: block; font-size: 12.5px; opacity: .92; margin-top: 2px; font-weight: 600; }
+  .big-btn .go { flex: none; opacity: .9; }
+  .big-btn.ts { background: linear-gradient(120deg, #4338CA 0%, #4F46E5 55%, #0D9488 100%); color: #fff; box-shadow: 0 8px 18px rgba(79, 70, 229, .30); }
+  .big-btn.tg { background: linear-gradient(120deg, #0F766E 0%, #0D9488 55%, #0284C7 100%); color: #fff; box-shadow: 0 8px 18px rgba(13, 148, 136, .30); }
+  .big-btn.kh { background: linear-gradient(120deg, #92400E 0%, #B45309 55%, #BE123C 100%); color: #fff; box-shadow: 0 8px 18px rgba(180, 83, 9, .30); }
+  .big-btn.boss { background: linear-gradient(120deg, #4338CA 0%, #6D28D9 55%, #BE185D 100%); box-shadow: 0 8px 18px rgba(109, 40, 217, .30); color: #fff; }
+  .big-btn.violet { background: var(--card); color: var(--ink); border: 1.5px solid var(--line); box-shadow: var(--shadow-sm); }
+  .big-btn.violet .ic { background: var(--mint-soft); color: var(--mint-deep); }
+  .big-btn.violet .tx small { color: var(--muted); opacity: 1; }
+  .big-btn.violet .go { color: var(--muted); }
+
+  .sec-title { display: flex; align-items: center; gap: 8px; margin: 20px 2px 8px; font-size: 14px; font-weight: 800; color: var(--ink-2); }
+  .sec-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .subj-prog { display: grid; gap: 8px; }
+  .sp-row { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 10px 14px; box-shadow: var(--shadow-sm); }
+  .sp-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; font-weight: 800; color: var(--ink-2); margin-bottom: 6px; }
+  .sp-top b { color: var(--ink); font-size: 14.5px; }
+  .sp-top span { font-size: 12.5px; color: var(--muted); font-weight: 800; }
+  .sp-bar { height: 8px; border-radius: 99px; background: var(--indigo-soft); overflow: hidden; }
+  .sp-bar > i { display: block; height: 100%; width: 0%; border-radius: 99px; transition: width .45s ease; }
+  .sp-row.ts .sp-bar > i { background: linear-gradient(90deg, #34D399, #4F46E5); }
+  .sp-row.tg .sp-bar > i { background: linear-gradient(90deg, #5EEAD4, #0D9488); }
+  .sp-row.kh .sp-bar > i { background: linear-gradient(90deg, #FBBF24, #BE123C); }
+
+  .slim-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .slim-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 10px; border-radius: 18px;
+    border: 1.5px solid var(--line); background: var(--card); font-weight: 800; font-size: 14.5px; color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+  .slim-btn:active { transform: scale(.97); }
+  .slim-btn .badge { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--coral-soft); color: var(--coral); font-weight: 800; }
+  .foot-note { margin: 18px 4px 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+  /* ───────────── 전투 화면 ───────────── */
+  .bt-top { display: flex; align-items: center; gap: 10px; padding-top: 4px; }
+  .icon-btn {
+    flex: none; width: 44px; height: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card);
+    display: grid; place-items: center; color: var(--ink-2); box-shadow: var(--shadow-sm);
+  }
+  .icon-btn:active { transform: scale(.94); }
+  .bt-meta { flex: 1; min-width: 0; line-height: 1.25; }
+  .bt-stage { font-size: 12.5px; font-weight: 800; color: var(--indigo-deep); letter-spacing: .2px; }
+  .bt-count { font-family: var(--font-title); font-weight: 800; font-size: 20px; color: var(--ink); }
+  .hearts { display: flex; gap: 3px; flex: none; }
+  .hearts svg { display: block; }
+  .stage-bar { height: 6px; border-radius: 99px; background: var(--indigo-soft); margin-top: 10px; overflow: hidden; }
+  .stage-bar > i { display: block; height: 100%; width: 0%; background: var(--indigo); border-radius: 99px; transition: width .35s ease; }
+
+  .hud { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .combo {
+    display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-title); font-weight: 800; font-size: 16px;
+    padding: 5px 12px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-deep); white-space: nowrap;
+    transition: transform .15s ease;
+  }
+  .combo.pop { transform: scale(1.18); }
+  .combo.zero { background: var(--card-2); color: var(--muted); }
+  .exp { flex: 1; display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+  .exp .expbar { flex: 1; height: 8px; border-radius: 99px; background: var(--mint-soft); overflow: hidden; }
+  .exp .expbar > i { display: block; height: 100%; width: 0%; border-radius: 99px; background: var(--mint); transition: width .35s ease; }
+  .exp b { color: var(--mint-deep); font-size: 12px; min-width: 34px; text-align: right; }
+
+  .arena {
+    position: relative; margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+    padding: 10px 14px 12px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-sm); overflow: hidden;
+  }
+  .arena::before {
+    content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 20% 40%, var(--mint-soft), transparent 55%); opacity: .7; pointer-events: none;
+  }
+  .arena > * { position: relative; }
+  .monster { flex: none; width: 86px; height: 78px; display: grid; place-items: center; animation: floaty 2.6s ease-in-out infinite; }
+  .monster svg { display: block; width: 82px; height: 72px; overflow: visible; }
+  .monster.hit { animation: shake .45s ease; }
+  .monster.ko { animation: ko .55s ease forwards; }
+  .monster.enter { animation: popin .3s ease, floaty 2.6s ease-in-out .3s infinite; }
+  .monster .slash {
+    position: absolute; inset: -6px; pointer-events: none; opacity: 0;
+    background: linear-gradient(115deg, transparent 42%, #fff 49%, var(--gold) 50%, #fff 51%, transparent 58%);
+  }
+  .monster.ko .slash { animation: slash .5s ease; }
+  @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+  @keyframes shake { 0%,100% { transform: translateX(0) rotate(0) } 20% { transform: translateX(-7px) rotate(-5deg) } 40% { transform: translateX(6px) rotate(4deg) } 60% { transform: translateX(-5px) rotate(-3deg) } 80% { transform: translateX(4px) rotate(2deg) } }
+  @keyframes ko { 0% { transform: scale(1) rotate(0); opacity: 1 } 35% { transform: scale(1.15) rotate(-10deg); opacity: 1 } 100% { transform: scale(.55) rotate(22deg) translateY(14px); opacity: 0 } }
+  @keyframes popin { 0% { transform: scale(.4) translateY(12px); opacity: 0 } 100% { transform: scale(1) translateY(0); opacity: 1 } }
+  @keyframes slash { 0% { opacity: 0; transform: translateX(-18px) } 25% { opacity: 1 } 100% { opacity: 0; transform: translateX(18px) } }
+  .hp-side { flex: 1; min-width: 0; }
+  .hp-name { display: flex; align-items: baseline; gap: 6px; font-weight: 800; font-size: 14.5px; color: var(--ink); }
+  .hp-name small { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .hp-bar { height: 14px; border-radius: 99px; background: var(--indigo-soft); overflow: hidden; margin-top: 6px; position: relative; }
+  .hp-bar > i { display: block; height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, #34D399, #10B981); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+  .hp-bar.boss > i { background: linear-gradient(90deg, #FB7185, #E11D48); }
+  .hp-bar > i.low { background: linear-gradient(90deg, #FBBF24, #F59E0B); }
+  .hp-num { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 3px; }
+  .dmg {
+    position: absolute; left: 74px; top: 6px; font-family: var(--font-title); font-weight: 800; font-size: 24px; color: var(--coral);
+    pointer-events: none; opacity: 0; text-shadow: 0 1px 0 #fff, 0 -1px 0 #fff, 1px 0 0 #fff, -1px 0 0 #fff;
+  }
+  .dmg.go { animation: dmgUp .8s ease forwards; }
+  @keyframes dmgUp { 0% { opacity: 0; transform: translateY(10px) scale(.6) } 25% { opacity: 1; transform: translateY(-4px) scale(1.15) } 100% { opacity: 0; transform: translateY(-34px) scale(1) } }
+
+  .qcard {
+    margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 10px 10px 12px;
+    box-shadow: var(--shadow);
+  }
+  .qmeta { display: flex; align-items: center; gap: 6px; padding: 2px 4px 8px; flex-wrap: wrap; }
+  .qtag {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px;
+    background: var(--mint-soft); color: var(--mint-deep); font-size: 12.5px; font-weight: 800;
+  }
+  .qno { font-size: 12px; color: var(--muted); font-weight: 800; }
+  .zoom-btn {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 12px; border-radius: 99px;
+    border: 1.5px solid var(--line); background: var(--card-2); color: var(--indigo-deep); font-size: 12.5px; font-weight: 800;
+  }
+  .zoom-btn:active { transform: scale(.95); }
+  .qimg-btn {
+    display: block; width: 100%; padding: 0; border: 0; background: #fff; border-radius: 14px; overflow: hidden;
+    position: relative; box-shadow: 0 0 0 1px var(--line) inset;
+  }
+  .qimg-btn img { display: block; width: 100%; height: auto; }
+  .qimg-btn:active { transform: scale(.995); }
+  .choices { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 10px; }
+  .ch {
+    height: 60px; border-radius: 18px; border: 2px solid var(--line); background: var(--card-2); color: var(--ink);
+    font-size: 27px; line-height: 1; display: grid; place-items: center; font-weight: 700; transition: transform .1s ease, background .15s, border-color .15s;
+    padding: 0;
+  }
+  .ch:active:not(:disabled) { transform: scale(.94); }
+  .ch:disabled { cursor: default; }
+  .ch.right { background: var(--mint-soft); border-color: var(--mint); color: var(--mint-deep); animation: pop .32s ease; }
+  .ch.wrong { background: var(--coral-soft); border-color: var(--coral); color: var(--coral); animation: shake .4s ease; }
+  .ch.dim { opacity: .45; }
+  @keyframes pop { 0% { transform: scale(1) } 45% { transform: scale(1.14) } 100% { transform: scale(1) } }
+
+  /* 문제 확대 */
+  #zoom { position: fixed; inset: 0; z-index: 60; background: rgba(18, 16, 46, .97); display: flex; flex-direction: column; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .zoom-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; color: #fff; font-weight: 800; font-size: 13px; }
+  .zoom-top span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .zoom-actions { display: flex; gap: 6px; flex: none; }
+  .zoom-close { border: 0; background: rgba(255,255,255,.20); color: #fff; height: 44px; padding: 0 14px; border-radius: 14px; font-weight: 800; font-size: 13.5px; }
+  .zoom-close:active { transform: scale(.95); }
+  .zoom-scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 4px 0 8px; }
+  .zoom-scroll img { display: block; max-width: none; height: auto; background: #fff; border-radius: 10px; margin: 6px 10px; }
+  .zoom-scroll img.big { width: 250%; }
+  .zoom-scroll img.fit { width: calc(100% - 20px); }
+  .zoom-hint { text-align: center; color: rgba(255,255,255,.82); font-size: 12.5px; font-weight: 700; padding: 2px 14px 10px; }
+
+  /* 오답 피드백 시트 */
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; margin: 0 auto; max-width: 520px;
+    background: var(--card); border-radius: 26px 26px 0 0; border: 1px solid var(--line); border-bottom: 0;
+    box-shadow: 0 -12px 34px rgba(34, 30, 79, .22);
+    padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); max-height: 82vh; overflow-y: auto;
+    transform: translateY(30px); opacity: 0; transition: transform .22s ease, opacity .22s ease;
+  }
+  .sheet.show { transform: translateY(0); opacity: 1; }
+  .sheet-grip { width: 44px; height: 5px; border-radius: 99px; background: var(--line); margin: 0 auto 10px; }
+  .fb-head { display: flex; align-items: center; gap: 10px; }
+  .fb-mark { flex: none; width: 46px; height: 46px; border-radius: 16px; background: var(--coral-soft); color: var(--coral); display: grid; place-items: center; font-size: 26px; font-weight: 800; }
+  .fb-head .t1 { font-size: 13px; color: var(--muted); font-weight: 800; }
+  .fb-head .t2 { font-family: var(--font-title); font-weight: 800; font-size: 22px; color: var(--ink); line-height: 1.15; }
+  .fb-block { margin-top: 10px; background: var(--card-2); border-radius: 16px; padding: 10px 12px; }
+  .fb-label { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--indigo-soft); color: var(--indigo-deep); }
+  .fb-label.mint { background: var(--mint-soft); color: var(--mint-deep); }
+  .fb-label.gold { background: var(--gold-soft); color: var(--gold-deep); }
+  .fb-block p { margin: 6px 0 0; font-size: 15px; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+  .fb-block.solve p { font-weight: 600; }
+  .fb-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+  .fb-src { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .fb-saved { font-size: 12px; color: var(--coral); font-weight: 800; }
+  .fb-link-slot a, .src-link {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800; color: var(--indigo-deep);
+    background: var(--indigo-soft); padding: 6px 10px; border-radius: 10px; text-decoration: none;
+  }
+  .fb-next {
+    width: 100%; margin-top: 12px; height: 54px; border: 0; border-radius: 18px; background: var(--indigo); color: var(--on-indigo);
+    font-family: var(--font-title); font-weight: 800; font-size: 20px; box-shadow: 0 8px 18px rgba(79, 70, 229, .28);
+  }
+  .fb-next:active { transform: scale(.98); }
+
+  /* ───────────── 결과 화면 ───────────── */
+  .result-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 22px 18px 18px; box-shadow: var(--shadow); text-align: center;
+  }
+  .medal { width: 108px; height: 108px; margin: 0 auto 6px; display: grid; place-items: center; border-radius: 50%; position: relative; }
+  .medal span { font-family: var(--font-title); font-weight: 800; font-size: 58px; color: #fff; line-height: 1; }
+  .medal.S { background: radial-gradient(circle at 30% 25%, #FCD34D, #F59E0B 60%, #B45309); box-shadow: 0 10px 24px rgba(245, 158, 11, .4); }
+  .medal.A { background: radial-gradient(circle at 30% 25%, #818CF8, #4F46E5 60%, #3730A3); box-shadow: 0 10px 24px rgba(79, 70, 229, .35); }
+  .medal.B { background: radial-gradient(circle at 30% 25%, #5EEAD4, #14B8A6 60%, #0F766E); box-shadow: 0 10px 24px rgba(20, 184, 166, .32); }
+  .medal.C { background: radial-gradient(circle at 30% 25%, #FDA4AF, #FB7185 60%, #BE123C); box-shadow: 0 10px 24px rgba(251, 113, 133, .32); }
+  .result-card h2 { font-family: var(--font-title); font-weight: 800; font-size: 26px; margin: 4px 0 2px; color: var(--indigo-deep); }
+  .result-card .rsub { margin: 0; color: var(--muted); font-size: 13.5px; font-weight: 700; }
+  .rgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 16px; }
+  .rcell { background: var(--card-2); border: 1px solid var(--line); border-radius: 16px; padding: 10px 8px; }
+  .rcell b { display: block; font-family: var(--font-title); font-weight: 800; font-size: 24px; line-height: 1.15; color: var(--ink); }
+  .rcell span { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .wrong-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 12px; }
+  .wrong-chips .wc {
+    font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 99px; background: var(--coral-soft); color: var(--coral);
+  }
+  .result-actions { display: grid; gap: 8px; margin-top: 16px; }
+  .btn-primary {
+    height: 54px; border: 0; border-radius: 18px; background: var(--indigo); color: var(--on-indigo);
+    font-family: var(--font-title); font-weight: 800; font-size: 20px; box-shadow: 0 8px 18px rgba(79, 70, 229, .28);
+  }
+  .btn-primary:active { transform: scale(.98); }
+  .btn-ghost {
+    height: 48px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink-2); font-weight: 800; font-size: 15px;
+  }
+  .btn-ghost:active { transform: scale(.98); }
+
+  /* ───────────── 오답 도감 ───────────── */
+  .wb-head { display: flex; align-items: center; gap: 10px; }
+  .wb-head h2 { font-family: var(--font-title); font-weight: 800; font-size: 25px; margin: 0; color: var(--indigo-deep); }
+  .wb-head small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .wb-list { margin-top: 12px; display: grid; gap: 10px; }
+  .wb-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-sm); overflow: hidden; }
+  .wb-card summary {
+    list-style: none; display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; min-height: 44px;
+  }
+  .wb-card summary::-webkit-details-marker { display: none; }
+  .wb-card .wb-idx { flex: none; width: 38px; height: 38px; border-radius: 12px; background: var(--coral-soft); color: var(--coral); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+  .wb-card .wb-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .wb-card .wb-t { display: block; font-weight: 800; font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wb-card .wb-s { display: block; font-size: 12px; color: var(--muted); font-weight: 700; }
+  .wb-card .wb-ans { flex: none; font-size: 12px; font-weight: 800; color: var(--mint-deep); background: var(--mint-soft); padding: 4px 8px; border-radius: 99px; }
+  .wb-body { padding: 0 14px 14px; }
+  .wb-body img { display: block; width: 100%; height: auto; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .wb-body .fb-block { margin-top: 8px; }
+  .wb-empty { text-align: center; color: var(--muted); font-weight: 700; padding: 40px 10px; background: var(--card); border-radius: 20px; border: 1px dashed var(--line); }
+
+  /* ───────────── 안내/출처 모달 ───────────── */
+  .modal { position: fixed; inset: 0; z-index: 70; background: rgba(18, 16, 46, .6); display: flex; align-items: flex-end; justify-content: center; }
+  .modal-card {
+    width: 100%; max-width: 520px; background: var(--card); border-radius: 26px 26px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
+    max-height: 86vh; overflow-y: auto; box-shadow: 0 -10px 30px rgba(0,0,0,.25);
+  }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .modal-head h2 { font-family: var(--font-title); font-weight: 800; font-size: 24px; margin: 0; color: var(--indigo-deep); }
+  .info-sec { margin-top: 12px; }
+  .info-sec h3 { margin: 0 0 4px; font-size: 13px; font-weight: 800; color: var(--indigo-deep); }
+  .info-sec p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.6; word-break: keep-all; }
+  .src-list { display: grid; gap: 8px; margin-top: 8px; }
+  .src-row { background: var(--card-2); border-radius: 14px; padding: 10px 12px; }
+  .src-row b { display: block; font-size: 13.5px; color: var(--ink); }
+  .src-row small { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin: 1px 0 6px; }
+  .src-row .links { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); opacity: 0;
+    background: var(--ink); color: var(--card); padding: 10px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
+    z-index: 80; pointer-events: none; transition: opacity .2s ease, transform .2s ease; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ════════ 홈 ════════ -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div class="tags">
+        <span class="tag">2022 개정</span>
+        <span class="tag mint">3과목 × 20제 · 60문항</span>
+        <span class="tag gold">비영리 무료</span>
+      </div>
+      <h1>
+        <svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#4F46E5"/><path d="M8 15q4-6 10-3 5 3 2 8-6 4-11 0-3-2-1-5z" fill="#34D399"/><path d="M19 24q5-1 8 3-4 4-8 1-2-2 0-4z" fill="#FBBF24"/></svg>
+        통사·통과·한국사 60제
+      </h1>
+      <p class="lead">2022 개정 통합사회 · 통합과학 · 한국사 공식 기출로 복습하는 RPG. 몬스터를 물리치며 기본 12문항 → 실전·보스 8문항을 정복해요.</p>
+      <div class="stats">
+        <div class="stat"><b id="st-grade">–</b><span>최고 등급</span></div>
+        <div class="stat"><b id="st-combo">0</b><span>최고 콤보</span></div>
+        <div class="stat"><b id="st-exp">0</b><span>누적 EXP</span></div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-top"><span>전체 정복한 문제</span><span id="st-done-t">0 / 60</span></div>
+        <div class="bar"><i id="st-done"></i></div>
+      </div>
+    </div>
+
+    <div class="menu">
+      <button class="big-btn ts" id="btn-ts">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#FFFFFF" stroke-width="2"/><path d="M3 12h18M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19" fill="none" stroke="#FFFFFF" stroke-width="1.7"/></svg></span>
+        <span class="tx"><b>통합사회 20제</b><small>기본 12 → 실전·보스 8 · 정복 <i id="cnt-ts">0</i>/20</small></span>
+        <span class="go"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button class="big-btn tg" id="btn-tg">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4l4.2 9.2A2.6 2.6 0 0 1 16.8 20H7.2a2.6 2.6 0 0 1-2.4-3.8L9 7z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 14h9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><circle cx="11" cy="16.4" r="1.1" fill="#FFFFFF"/><circle cx="14" cy="17" r="0.8" fill="#FFFFFF"/></svg></span>
+        <span class="tx"><b>통합과학 20제</b><small>기본 12 → 실전·보스 8 · 정복 <i id="cnt-tg">0</i>/20</small></span>
+        <span class="go"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button class="big-btn kh" id="btn-kh">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="10" rx="9" ry="2.2" fill="#FFFFFF"/><path d="M8.5 10c0-4 1.4-6.5 3.5-7 2.1.5 3.5 3 3.5 7z" fill="#FFFFFF"/><path d="M6 14c0-1.6 2.7-3 6-3s6 1.4 6 3-2.7 3.4-6 3.4S6 15.6 6 14z" fill="none" stroke="#FFFFFF" stroke-width="1.8"/></svg></span>
+        <span class="tx"><b>한국사 20제</b><small>기본 12 → 실전·보스 8 · 정복 <i id="cnt-kh">0</i>/20</small></span>
+        <span class="go"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button class="big-btn boss" id="btn-all">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l2-10 5 4 2-7 2 7 5-4 2 10z" fill="#FBBF24"/><rect x="3" y="18" width="18" height="3" rx="1" fill="#FDE68A"/></svg></span>
+        <span class="tx"><b>전체 도전 60제</b><small>통합사회 → 통합과학 → 한국사 한 번에</small></span>
+        <span class="go"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+    </div>
+
+    <div class="sec-title">과목별 진행률</div>
+    <div class="subj-prog">
+      <div class="sp-row ts">
+        <div class="sp-top"><b>통합사회</b><span id="sp-ts-t">0 / 20</span></div>
+        <div class="sp-bar"><i id="sp-ts"></i></div>
+      </div>
+      <div class="sp-row tg">
+        <div class="sp-top"><b>통합과학</b><span id="sp-tg-t">0 / 20</span></div>
+        <div class="sp-bar"><i id="sp-tg"></i></div>
+      </div>
+      <div class="sp-row kh">
+        <div class="sp-top"><b>한국사</b><span id="sp-kh-t">0 / 20</span></div>
+        <div class="sp-bar"><i id="sp-kh"></i></div>
+      </div>
+    </div>
+
+    <div class="slim-row">
+      <button class="slim-btn" id="btn-wrong">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12a1 1 0 011 1v13l-3-2-3 2-3-2-3 2V4a1 1 0 011-1z" fill="#E11D48" opacity=".18"/><path d="M4 3h12a1 1 0 011 1v13l-3-2-3 2-3-2-3 2V4a1 1 0 011-1z" fill="none" stroke="#E11D48" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        오답 도감 <span class="badge" id="wb-count">0</span>
+      </button>
+      <button class="slim-btn" id="btn-info">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#4F46E5" stroke-width="1.8"/><path d="M10 9v5" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.2" fill="#4F46E5"/></svg>
+        출처 · 안내
+      </button>
+    </div>
+
+    <p class="foot-note">수록 기출 출처: 한국교육과정평가원 · 각 시·도 교육청 · 비영리 학습 샘플<br>2025~2026학년도 고1·고2 전국연합학력평가(2022 개정 범위)만 수록 · 해설은 EBSi 원문을 옮기지 않고 자체 작성했습니다.</p>
+  </section>
+
+  <!-- ════════ 전투 ════════ -->
+  <section id="view-battle" class="view" hidden>
+    <div class="bt-top">
+      <button class="icon-btn" id="btn-quit" aria-label="나가기">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4L6 10l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="bt-meta">
+        <div class="bt-stage" id="bt-stage">기본</div>
+        <div class="bt-count" id="bt-count">1 / 20</div>
+      </div>
+      <div class="hearts" id="hearts" aria-label="내 하트"></div>
+    </div>
+    <div class="stage-bar"><i id="stage-bar"></i></div>
+    <div class="hud">
+      <div class="combo zero" id="combo">콤보 0</div>
+      <div class="exp"><span>EXP</span><div class="expbar"><i id="exp-bar"></i></div><b id="exp-val">0</b></div>
+    </div>
+
+    <div class="arena" id="arena">
+      <div class="monster" id="monster"></div>
+      <div class="hp-side">
+        <div class="hp-name"><span id="mon-name">몬스터</span><small id="mon-tag">기본 몬스터</small></div>
+        <div class="hp-bar" id="hp-bar"><i id="hp-fill"></i></div>
+        <div class="hp-num"><span>몬스터 HP</span><span id="hp-txt">100</span></div>
+      </div>
+      <div class="dmg" id="dmg">-100</div>
+    </div>
+
+    <div class="qcard">
+      <div class="qmeta">
+        <span class="qtag" id="qtag">통합사회 · 1.5점</span>
+        <span class="qno" id="qno">2026 10월 고1 1번</span>
+        <button class="zoom-btn" id="qimg-btn" aria-label="문제 크게 보기">
+          <svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M6.5 8.5h4M8.5 6.5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          크게 보기
+        </button>
+      </div>
+      <button class="qimg-btn" id="qimg-wrap" aria-label="문제 크게 보기">
+        <img id="qimg" src="" alt="기출 문제" />
+      </button>
+      <div class="choices" id="choices">
+        <button class="ch" data-i="1">①</button>
+        <button class="ch" data-i="2">②</button>
+        <button class="ch" data-i="3">③</button>
+        <button class="ch" data-i="4">④</button>
+        <button class="ch" data-i="5">⑤</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ 결과 ════════ -->
+  <section id="view-result" class="view" hidden>
+    <div class="result-card">
+      <div class="medal" id="medal"><span id="medal-letter">S</span></div>
+      <h2 id="res-title">클리어!</h2>
+      <p class="rsub" id="res-sub"></p>
+      <div class="rgrid">
+        <div class="rcell"><b id="res-correct">0 / 20</b><span>맞힌 문제</span></div>
+        <div class="rcell"><b id="res-combo">0</b><span>최대 콤보</span></div>
+        <div class="rcell"><b id="res-hearts">5</b><span>남은 하트</span></div>
+        <div class="rcell"><b id="res-exp">0</b><span>획득 EXP</span></div>
+      </div>
+      <div class="wrong-chips" id="res-wrong"></div>
+      <div class="result-actions">
+        <button class="btn-primary" id="btn-retry-wrong" hidden>틀린 문제만 다시 도전</button>
+        <button class="btn-ghost" id="btn-again">같은 코스 다시 도전</button>
+        <button class="btn-ghost" id="btn-home">홈으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ 오답 도감 ════════ -->
+  <section id="view-wrong" class="view" hidden>
+    <div class="wb-head">
+      <button class="icon-btn" id="btn-wb-back" aria-label="홈으로 돌아가기">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4L6 10l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div>
+        <h2>오답 도감</h2>
+        <small id="wb-sub">틀린 문제는 자동으로 모여요</small>
+      </div>
+    </div>
+    <p class="foot-note" style="margin-top:10px">카드를 탭하면 문제와 해설이 열려요. 같은 문제를 나중에 맞히면 도감에서 졸업해요.</p>
+    <div class="wb-list" id="wb-list"></div>
+    <button class="btn-ghost" id="btn-wb-clear" style="width:100%;margin-top:14px" hidden>도감 비우기</button>
+  </section>
+</div>
+
+<!-- ════════ 문제 확대 ════════ -->
+<div id="zoom" hidden role="dialog" aria-label="문제 크게 보기">
+  <div class="zoom-top"><span id="zoom-title">문제 크게 보기</span>
+    <div class="zoom-actions">
+      <button class="zoom-close" id="zoom-fit">화면에 맞추기</button>
+      <button class="zoom-close" id="zoom-close">닫기</button>
+    </div>
+  </div>
+  <div class="zoom-scroll" id="zoom-scroll"><img id="zoom-img" class="big" alt="문제 크게 보기" /></div>
+  <div class="zoom-hint" id="zoom-hint">좌우로 밀어서 문제 전체를 볼 수 있어요</div>
+</div>
+
+<!-- ════════ 오답 피드백 시트 ════════ -->
+<div class="sheet" id="fb" hidden role="dialog" aria-label="오답 해설">
+  <div class="sheet-grip"></div>
+  <div class="fb-head">
+    <div class="fb-mark" id="fb-mark">③</div>
+    <div>
+      <div class="t1" id="fb-t1">아차, 아깝다!</div>
+      <div class="t2" id="fb-t2">정답 ③</div>
+    </div>
+  </div>
+  <div class="fb-block"><span class="fb-label">핵심 개념</span><p id="fb-concept"></p></div>
+  <div class="fb-block solve"><span class="fb-label mint">풀이</span><p id="fb-solve"></p></div>
+  <div class="fb-block"><span class="fb-label gold">오답 포인트</span><p id="fb-trap"></p></div>
+  <div class="fb-meta">
+    <span class="fb-src" id="fb-src"></span>
+    <span class="fb-saved" id="fb-saved">오답 도감에 저장했어요</span>
+    <span class="fb-link-slot" id="fb-link-slot"></span>
+  </div>
+  <button class="fb-next" id="fb-next">다음 몬스터</button>
+</div>
+
+<!-- ════════ 출처 · 안내 모달 ════════ -->
+<div class="modal" id="info" hidden role="dialog" aria-label="출처와 안내">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>출처 · 안내</h2>
+      <button class="icon-btn" id="info-close" aria-label="닫기">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="info-sec">
+      <h3>이 미니앱은</h3>
+      <p><b>2022 개정 교육과정</b> 고등학교 공통 과목 <b>통합사회 · 통합과학 · 한국사</b>의 2025~2026학년도 고1·고2 전국연합학력평가 기출에서 고른 <b>복습용 샘플 60문항</b>(과목별 20문항 = 기본 12 + 실전·보스 8)입니다. 로그인·회원가입·광고·결제는 없고, 모든 기록(진행률·오답 도감·EXP·콤보)은 이 브라우저의 localStorage에만 저장됩니다.</p>
+    </div>
+    <div class="info-sec">
+      <h3>수록 기출 출처</h3>
+      <p>한국교육과정평가원 · 각 시·도 교육청 · 비영리 학습 샘플.<br>문제 이미지는 EBSi에 공개된 각 회차 문제지 PDF에서 문항 단위로 잘라 사용했습니다. 2015 개정(2024년 이전) 기출은 수록하지 않았습니다.</p>
+      <div class="src-list">
+        <div class="src-row"><b>2025~2026학년도 고1</b><small>6월 · 9월 · 10월 학평 (3월은 중학교 범위라 제외)</small></div>
+        <div class="src-row"><b>2026학년도 고2</b><small>3월 · 6월 · 9월 · 10월 학평</small></div>
+      </div>
+    </div>
+    <div class="info-sec">
+      <h3>해설에 대하여</h3>
+      <p>정답은 각 회차 공식 정답표(이미지)와 해설지 정답표를 1:1 교차 대조했습니다. 핵심 개념·풀이·오답 포인트는 EBSi 해설 원문을 복사하지 않고 자체 작성한 짧은 요약이며, 문항별 [공식 해설 원문] 링크로 해당 회차 EBSi 해설지 PDF를 바로 열 수 있습니다.</p>
+    </div>
+    <div class="info-sec">
+      <h3>EBSi 공식 해설지 PDF · 정답표</h3>
+      <p>아래 링크는 EBSi 다운로드 서버(wdown.ebsi.co.kr)의 해당 회차 해설지 PDF로 연결됩니다.</p>
+      <div class="src-list" id="info-links"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 공식 해설 원문 링크 — 파일 안에 plain <a href>로 적어 둔 원본들 (피드백 시트용) -->
+<div id="anchors-shared" hidden>
+  <a class="src-link" data-key="g1_2025_06|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/s_soc_hsj_R9XFK188.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2025 6월 고1 · 통합사회 ↗</a>
+  <a class="src-link" data-key="g1_2025_09|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/s_soc_hsj_81697BTR_1.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2025 9월 고1 · 통합사회 ↗</a>
+  <a class="src-link" data-key="g1_2025_10|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20251014/go1/s_soc_hsj_3M9Y1UF8_1.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2025 10월 고1 · 통합사회 ↗</a>
+  <a class="src-link" data-key="g1_2026_06|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/s_soc_hsj_G617D68W.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 6월 고1 · 통합사회 ↗</a>
+  <a class="src-link" data-key="g1_2026_09|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/s_soc_hsj_46P6VE5C.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 9월 고1 · 통합사회 ↗</a>
+  <a class="src-link" data-key="g1_2026_10|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20261020/go1/s_soc_hsj_566U6AQW.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 10월 고1 · 통합사회 ↗</a>
+  <a class="src-link" data-key="g2_2026_03|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20260324/go2/s_soc_hsj_SQN2O2PT.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 3월 고2 · 통합사회 ↗</a>
+  <a class="src-link" data-key="g2_2026_06|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20260604/go2/s_soc_hsj_857U3164.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 6월 고2 · 통합사회 ↗</a>
+  <a class="src-link" data-key="g2_2026_09|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20260902/go2/s_soc_hsj_3J18A8MY.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 9월 고2 · 통합사회 ↗</a>
+  <a class="src-link" data-key="g2_2026_10|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20261020/go2/s_soc_hsj_9K18A5GA.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 10월 고2 · 통합사회 ↗</a>
+  <a class="src-link" data-key="g1_2025_06|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/g_sci_hsj_2OC55L9Z.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2025 6월 고1 · 통합과학 ↗</a>
+  <a class="src-link" data-key="g1_2025_09|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/g_sci_hsj_8P7RA2O4_1.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2025 9월 고1 · 통합과학 ↗</a>
+  <a class="src-link" data-key="g1_2025_10|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20251014/go1/g_sci_hsj_2JDI6NPE.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2025 10월 고1 · 통합과학 ↗</a>
+  <a class="src-link" data-key="g1_2026_06|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/g_sci_hsj_J218F86M.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 6월 고1 · 통합과학 ↗</a>
+  <a class="src-link" data-key="g1_2026_09|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/g_sci_hsj_HBD4IQVA.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 9월 고1 · 통합과학 ↗</a>
+  <a class="src-link" data-key="g1_2026_10|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20261020/go1/g_sci_hsj_8YQOW339.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 10월 고1 · 통합과학 ↗</a>
+  <a class="src-link" data-key="g2_2026_03|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20260324/go2/g_sci_hsj_NAAMI88N.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 3월 고2 · 통합과학 ↗</a>
+  <a class="src-link" data-key="g2_2026_06|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20260604/go2/g_sci_hsj_NK15V199.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 6월 고2 · 통합과학 ↗</a>
+  <a class="src-link" data-key="g2_2026_09|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20260902/go2/g_sci_hsj_8LKIGA9B.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 9월 고2 · 통합과학 ↗</a>
+  <a class="src-link" data-key="g2_2026_10|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20261020/go2/g_sci_hsj_GU1IOWJT.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 10월 고2 · 통합과학 ↗</a>
+  <a class="src-link" data-key="g1_2025_06|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/s_his_1_hsj_J324I9OJ.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2025 6월 고1 · 한국사 ↗</a>
+  <a class="src-link" data-key="g1_2025_09|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/s_his_1_hsj_66IB7K9E_1.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2025 9월 고1 · 한국사 ↗</a>
+  <a class="src-link" data-key="g1_2025_10|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20251014/go1/s_his_1_hsj_3441G735.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2025 10월 고1 · 한국사 ↗</a>
+  <a class="src-link" data-key="g1_2026_06|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/s_his_1_hsj_8KTXZ4YZ.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 6월 고1 · 한국사 ↗</a>
+  <a class="src-link" data-key="g1_2026_09|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/s_his_1_hsj_H8M7CPK2.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 9월 고1 · 한국사 ↗</a>
+  <a class="src-link" data-key="g1_2026_10|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20261020/go1/s_his_1_hsj_24R1F67A.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 10월 고1 · 한국사 ↗</a>
+  <a class="src-link" data-key="g2_2026_03|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20260324/go2/s_his_hsj_C4V4WNI9.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 3월 고2 · 한국사 ↗</a>
+  <a class="src-link" data-key="g2_2026_06|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20260604/go2/s_his_1_hsj_D6QXBJM9.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 6월 고2 · 한국사 ↗</a>
+  <a class="src-link" data-key="g2_2026_09|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20260902/go2/s_his_1_hsj_LO8B868U.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 9월 고2 · 한국사 ↗</a>
+  <a class="src-link" data-key="g2_2026_10|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20261020/go2/s_his_1_hsj_5O2KD63N.pdf" target="_blank" rel="noopener">[공식 해설 원문] 2026 10월 고2 · 한국사 ↗</a>
+</div>
+<div id="anchors-info-src" hidden>
+  <a class="src-link" data-key="g1_2025_06|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/s_soc_hsj_R9XFK188.pdf" target="_blank" rel="noopener">통합사회 해설 ↗</a>
+  <a class="src-link" data-key="g1_2025_09|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/s_soc_hsj_81697BTR_1.pdf" target="_blank" rel="noopener">통합사회 해설 ↗</a>
+  <a class="src-link" data-key="g1_2025_10|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20251014/go1/s_soc_hsj_3M9Y1UF8_1.pdf" target="_blank" rel="noopener">통합사회 해설 ↗</a>
+  <a class="src-link" data-key="g1_2026_06|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/s_soc_hsj_G617D68W.pdf" target="_blank" rel="noopener">통합사회 해설 ↗</a>
+  <a class="src-link" data-key="g1_2026_09|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/s_soc_hsj_46P6VE5C.pdf" target="_blank" rel="noopener">통합사회 해설 ↗</a>
+  <a class="src-link" data-key="g1_2026_10|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20261020/go1/s_soc_hsj_566U6AQW.pdf" target="_blank" rel="noopener">통합사회 해설 ↗</a>
+  <a class="src-link" data-key="g2_2026_03|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20260324/go2/s_soc_hsj_SQN2O2PT.pdf" target="_blank" rel="noopener">통합사회 해설 ↗</a>
+  <a class="src-link" data-key="g2_2026_06|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20260604/go2/s_soc_hsj_857U3164.pdf" target="_blank" rel="noopener">통합사회 해설 ↗</a>
+  <a class="src-link" data-key="g2_2026_09|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20260902/go2/s_soc_hsj_3J18A8MY.pdf" target="_blank" rel="noopener">통합사회 해설 ↗</a>
+  <a class="src-link" data-key="g2_2026_10|ts" href="https://wdown.ebsi.co.kr/W61001/01exam/20261020/go2/s_soc_hsj_9K18A5GA.pdf" target="_blank" rel="noopener">통합사회 해설 ↗</a>
+  <a class="src-link" data-key="g1_2025_06|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/g_sci_hsj_2OC55L9Z.pdf" target="_blank" rel="noopener">통합과학 해설 ↗</a>
+  <a class="src-link" data-key="g1_2025_09|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/g_sci_hsj_8P7RA2O4_1.pdf" target="_blank" rel="noopener">통합과학 해설 ↗</a>
+  <a class="src-link" data-key="g1_2025_10|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20251014/go1/g_sci_hsj_2JDI6NPE.pdf" target="_blank" rel="noopener">통합과학 해설 ↗</a>
+  <a class="src-link" data-key="g1_2026_06|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/g_sci_hsj_J218F86M.pdf" target="_blank" rel="noopener">통합과학 해설 ↗</a>
+  <a class="src-link" data-key="g1_2026_09|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/g_sci_hsj_HBD4IQVA.pdf" target="_blank" rel="noopener">통합과학 해설 ↗</a>
+  <a class="src-link" data-key="g1_2026_10|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20261020/go1/g_sci_hsj_8YQOW339.pdf" target="_blank" rel="noopener">통합과학 해설 ↗</a>
+  <a class="src-link" data-key="g2_2026_03|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20260324/go2/g_sci_hsj_NAAMI88N.pdf" target="_blank" rel="noopener">통합과학 해설 ↗</a>
+  <a class="src-link" data-key="g2_2026_06|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20260604/go2/g_sci_hsj_NK15V199.pdf" target="_blank" rel="noopener">통합과학 해설 ↗</a>
+  <a class="src-link" data-key="g2_2026_09|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20260902/go2/g_sci_hsj_8LKIGA9B.pdf" target="_blank" rel="noopener">통합과학 해설 ↗</a>
+  <a class="src-link" data-key="g2_2026_10|tg" href="https://wdown.ebsi.co.kr/W61001/01exam/20261020/go2/g_sci_hsj_GU1IOWJT.pdf" target="_blank" rel="noopener">통합과학 해설 ↗</a>
+  <a class="src-link" data-key="g1_2025_06|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/s_his_1_hsj_J324I9OJ.pdf" target="_blank" rel="noopener">한국사 해설 ↗</a>
+  <a class="src-link" data-key="g1_2025_09|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/s_his_1_hsj_66IB7K9E_1.pdf" target="_blank" rel="noopener">한국사 해설 ↗</a>
+  <a class="src-link" data-key="g1_2025_10|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20251014/go1/s_his_1_hsj_3441G735.pdf" target="_blank" rel="noopener">한국사 해설 ↗</a>
+  <a class="src-link" data-key="g1_2026_06|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/s_his_1_hsj_8KTXZ4YZ.pdf" target="_blank" rel="noopener">한국사 해설 ↗</a>
+  <a class="src-link" data-key="g1_2026_09|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/s_his_1_hsj_H8M7CPK2.pdf" target="_blank" rel="noopener">한국사 해설 ↗</a>
+  <a class="src-link" data-key="g1_2026_10|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20261020/go1/s_his_1_hsj_24R1F67A.pdf" target="_blank" rel="noopener">한국사 해설 ↗</a>
+  <a class="src-link" data-key="g2_2026_03|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20260324/go2/s_his_hsj_C4V4WNI9.pdf" target="_blank" rel="noopener">한국사 해설 ↗</a>
+  <a class="src-link" data-key="g2_2026_06|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20260604/go2/s_his_1_hsj_D6QXBJM9.pdf" target="_blank" rel="noopener">한국사 해설 ↗</a>
+  <a class="src-link" data-key="g2_2026_09|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20260902/go2/s_his_1_hsj_LO8B868U.pdf" target="_blank" rel="noopener">한국사 해설 ↗</a>
+  <a class="src-link" data-key="g2_2026_10|kh" href="https://wdown.ebsi.co.kr/W61001/01exam/20261020/go2/s_his_1_hsj_5O2KD63N.pdf" target="_blank" rel="noopener">한국사 해설 ↗</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ───────────── 데이터 ───────────── */
+  var EXAMS = {"g1_2025_06":{"short":"2025 6월 고1","full":"2025학년도 6월 고1 전국연합학력평가","org":"부산광역시교육청","date":"2025. 6. 4."},"g1_2025_09":{"short":"2025 9월 고1","full":"2025학년도 9월 고1 전국연합학력평가","org":"인천광역시교육청","date":"2025. 9. 3."},"g1_2025_10":{"short":"2025 10월 고1","full":"2025학년도 10월 고1 전국연합학력평가","org":"경기도교육청","date":"2025. 10. 14."},"g1_2026_06":{"short":"2026 6월 고1","full":"2026학년도 6월 고1 전국연합학력평가","org":"부산광역시교육청","date":"2026. 6. 4."},"g1_2026_09":{"short":"2026 9월 고1","full":"2026학년도 9월 고1 전국연합학력평가","org":"인천광역시교육청","date":"2026. 9. 2."},"g1_2026_10":{"short":"2026 10월 고1","full":"2026학년도 10월 고1 전국연합학력평가","org":"경기도교육청","date":"2026. 10. 20."},"g2_2026_03":{"short":"2026 3월 고2","full":"2026학년도 3월 고2 전국연합학력평가","org":"서울특별시교육청","date":"2026. 3. 24."},"g2_2026_06":{"short":"2026 6월 고2","full":"2026학년도 6월 고2 전국연합학력평가","org":"부산광역시교육청","date":"2026. 6. 4."},"g2_2026_09":{"short":"2026 9월 고2","full":"2026학년도 9월 고2 전국연합학력평가","org":"인천광역시교육청","date":"2026. 9. 2."},"g2_2026_10":{"short":"2026 10월 고2","full":"2026학년도 10월 고2 전국연합학력평가","org":"경기도교육청","date":"2026. 10. 20."}};
+  var URLS = {"g1_2025_06":{"his":"https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/s_his_1_hsj_J324I9OJ.pdf","sci":"https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/g_sci_hsj_2OC55L9Z.pdf","soc":"https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/s_soc_hsj_R9XFK188.pdf"},"g1_2025_09":{"his":"https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/s_his_1_hsj_66IB7K9E_1.pdf","sci":"https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/g_sci_hsj_8P7RA2O4_1.pdf","soc":"https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/s_soc_hsj_81697BTR_1.pdf"},"g1_2025_10":{"his":"https://wdown.ebsi.co.kr/W61001/01exam/20251014/go1/s_his_1_hsj_3441G735.pdf","sci":"https://wdown.ebsi.co.kr/W61001/01exam/20251014/go1/g_sci_hsj_2JDI6NPE.pdf","soc":"https://wdown.ebsi.co.kr/W61001/01exam/20251014/go1/s_soc_hsj_3M9Y1UF8_1.pdf"},"g2_2026_03":{"his":"https://wdown.ebsi.co.kr/W61001/01exam/20260324/go2/s_his_hsj_C4V4WNI9.pdf","sci":"https://wdown.ebsi.co.kr/W61001/01exam/20260324/go2/g_sci_hsj_NAAMI88N.pdf","soc":"https://wdown.ebsi.co.kr/W61001/01exam/20260324/go2/s_soc_hsj_SQN2O2PT.pdf"},"g1_2026_06":{"his":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/s_his_1_hsj_8KTXZ4YZ.pdf","sci":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/g_sci_hsj_J218F86M.pdf","soc":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/s_soc_hsj_G617D68W.pdf"},"g2_2026_06":{"his":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go2/s_his_1_hsj_D6QXBJM9.pdf","sci":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go2/g_sci_hsj_NK15V199.pdf","soc":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go2/s_soc_hsj_857U3164.pdf"},"g1_2026_09":{"his":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/s_his_1_hsj_H8M7CPK2.pdf","sci":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/g_sci_hsj_HBD4IQVA.pdf","soc":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/s_soc_hsj_46P6VE5C.pdf"},"g2_2026_09":{"his":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go2/s_his_1_hsj_LO8B868U.pdf","sci":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go2/g_sci_hsj_8LKIGA9B.pdf","soc":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go2/s_soc_hsj_3J18A8MY.pdf"},"g1_2026_10":{"his":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go1/s_his_1_hsj_24R1F67A.pdf","sci":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go1/g_sci_hsj_8YQOW339.pdf","soc":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go1/s_soc_hsj_566U6AQW.pdf"},"g2_2026_10":{"his":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go2/s_his_1_hsj_5O2KD63N.pdf","sci":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go2/g_sci_hsj_GU1IOWJT.pdf","soc":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go2/s_soc_hsj_9K18A5GA.pdf"}};
+  var QS = [{"id":"ts_01","subj":"ts","exam":"g1_2025_06","examShort":"2025 6월 고1","no":1,"pts":1.5,"unit":"통합적 관점","tier":"basic","ans":5,"concept":"통합적 관점 — 공간적 관점은 위치·분포, 이동·네트워크를 봅니다.","solve":"병은 플랜테이션 농업이 지역 조건에 따라 어떻게 '분포'하는지(위치), 정은 생산지에서 소비지로 어떻게 '이동'하는지를 조사 → 공간적 관점.","trap":"갑은 품질 관리 제도·정책(사회 제도 → 사회적 관점), 을은 바람직한 해결책(도덕적 가치 → 윤리적 관점)이에요.","img":"img/ts_01.jpg","src":"2025 6월 고1 ts 1번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/s_soc_hsj_R9XFK188.pdf"},{"id":"ts_02","subj":"ts","exam":"g1_2025_09","examShort":"2025 9월 고1","no":14,"pts":1.5,"unit":"인간, 사회, 환경과 행복","tier":"basic","ans":4,"concept":"행복 실현의 조건 — 경제적 안정과 질 높은 정주 환경","solve":"(가) 맹자는 고정된 생업이 있어야 바른 마음이 유지된다고 봤어요(경제적 안정, ㄴ). (나) 택리지는 지리·생리·인심·산수를 모두 갖춘 곳을 살기 좋은 땅이라 했어요(자연+인문 환경, ㄹ).","trap":"ㄱ은 인과를 뒤집었어요. 도덕적인 마음이 소득의 '우선 조건'이 아니라 생업이 바탕이에요. ㄷ은 인심(이웃과의 정)을 반대로 읽었어요.","img":"img/ts_02.jpg","src":"2025 9월 고1 ts 14번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/s_soc_hsj_81697BTR_1.pdf"},{"id":"ts_03","subj":"ts","exam":"g1_2025_10","examShort":"2025 10월 고1","no":4,"pts":1.5,"unit":"자연 환경과 인간","tier":"basic","ans":3,"concept":"생태 중심주의 — 레오폴드의 대지 윤리: 인간은 대지 공동체의 한 구성원","solve":"대지 윤리는 흙·물·생물로 이루어진 대지 공동체 자체를 도덕적 고려 대상으로 봐요. 갑에게는 비용이 더 들더라도 친환경 전환을 권하게 됩니다 → ③.","trap":"② 이분법적 세계관, ④ 자연을 지배 대상으로 보는 태도는 모두 인간 중심주의예요.","img":"img/ts_03.jpg","src":"2025 10월 고1 ts 4번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20251014/go1/s_soc_hsj_3M9Y1UF8_1.pdf"},{"id":"ts_04","subj":"ts","exam":"g1_2026_06","examShort":"2026 6월 고1","no":3,"pts":1.5,"unit":"인간, 사회, 환경과 행복","tier":"basic","ans":5,"concept":"행복의 조건 — 소크라테스의 '성찰하는 삶'","solve":"'살피지 않고 사는 삶은 살 가치가 없다'는 소크라테스의 말. 화려한 연회를 이어 가는 A에게 자기 삶의 성찰을 조언합니다 → ⑤.","trap":"부·명예 추구(②), 타인의 호평(④)은 소크라테스가 비판한 태도예요.","img":"img/ts_04.jpg","src":"2026 6월 고1 ts 3번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/s_soc_hsj_G617D68W.pdf"},{"id":"ts_05","subj":"ts","exam":"g1_2026_09","examShort":"2026 9월 고1","no":9,"pts":1.5,"unit":"인간, 사회, 환경과 행복","tier":"basic","ans":3,"concept":"에피쿠로스의 행복론 — 정신적 쾌락과 사려 깊음","solve":"에피쿠로스는 몸의 고통과 마음의 동요가 없는 상태를 참된 쾌락으로 보고, 맑은 정신으로 욕구를 분별하고 검소하게 살 것을 강조했어요 → ③.","trap":"감각적 쾌락 추구(①)와 모든 욕망의 충족(②)은 에피쿠로스가 경계한 방탕한 삶이에요.","img":"img/ts_05.jpg","src":"2026 9월 고1 ts 9번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/s_soc_hsj_46P6VE5C.pdf"},{"id":"ts_06","subj":"ts","exam":"g1_2026_10","examShort":"2026 10월 고1","no":1,"pts":1.5,"unit":"통합적 관점","tier":"basic","ans":3,"concept":"시간·공간·사회·윤리 네 가지 관점의 구분","solve":"자료에서 A=시간적, B=윤리적, C=사회적, D=공간적 관점이에요. C를 '사회 구조 및 제도의 측면'으로 파악한다는 ③이 옳아요.","trap":"①은 공간적 관점을 A에, 02는 시간적 관점을 B에, ④는 윤리적 관점을 D에 바꿔 붙였어요. 종합적 이해에는 네 관점을 모두 적용해야 해요(⑤×).","img":"img/ts_06.jpg","src":"2026 10월 고1 ts 1번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go1/s_soc_hsj_566U6AQW.pdf"},{"id":"ts_07","subj":"ts","exam":"g1_2026_10","examShort":"2026 10월 고1","no":5,"pts":1.5,"unit":"자연 환경과 인간","tier":"basic","ans":2,"concept":"건조 기후 — 강수 매우 적음, 일교차 큼, 일사량 풍부(토브·구트라)","solve":"사우디아라비아 같은 건조 기후 지역에서는 오아시스 농업으로 대추야자·밀 등을 재배해요 → ②.","trap":"순록 유목은 한대(①), 수목 농업·혼합 농업은 온대(③·⑤), 이동식 화전은 열대(④) 기후예요.","img":"img/ts_07.jpg","src":"2026 10월 고1 ts 5번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go1/s_soc_hsj_566U6AQW.pdf"},{"id":"ts_08","subj":"ts","exam":"g2_2026_03","examShort":"2026 3월 고2","no":3,"pts":1.5,"unit":"문화와 다양성","tier":"basic","ans":4,"concept":"세계 문화권 — 음식·종교·언어·산업의 특징","solve":"㉣ 유럽 문화권에는 산업 혁명이 가장 먼저 시작된 국가(영국)가 있어요 → ④.","trap":"㉠ 멕시코는 에스파냐어(①), ㉡ 돼지고기 금기는 이슬람교(②), ㉢ 옥수수는 라틴 아메리카(③), 바이마르 헌법은 독일(⑤)이에요.","img":"img/ts_08.jpg","src":"2026 3월 고2 ts 3번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260324/go2/s_soc_hsj_SQN2O2PT.pdf"},{"id":"ts_09","subj":"ts","exam":"g2_2026_06","examShort":"2026 6월 고2","no":15,"pts":1.5,"unit":"문화와 다양성","tier":"basic","ans":2,"concept":"문화 변동 양상 — 직접·간접 전파, 문화 병존, 문화 융합","solve":"(가)는 이주민이 직접 가져온 축제가 갑국 축제와 함께 이어지는 문화 병존 사례예요 → ②.","trap":"(가)는 직접 전파(①), (나)는 인터넷을 통한 간접 전파(③)이고 둘 다 외재적 문화 변동(⑤)이에요.","img":"img/ts_09.jpg","src":"2026 6월 고2 ts 15번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go2/s_soc_hsj_857U3164.pdf"},{"id":"ts_10","subj":"ts","exam":"g2_2026_09","examShort":"2026 9월 고2","no":8,"pts":1.5,"unit":"자연 환경과 인간","tier":"basic","ans":4,"concept":"태풍과 대설의 특성, 재난 대비는 안전권 보장의 수단","solve":"A=태풍(저위도 열대 해상에서 발생, 여름철 빈도 높음), B=대설이에요. ㄱ·ㄴ·ㄹ이 옳아요 → ④.","trap":"ㄷ은 '해안 저지대 침수=태풍, 빙판길 교통사고=대설'이어야 하는데 서로 바뀌어 있어요.","img":"img/ts_10.jpg","src":"2026 9월 고2 ts 8번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go2/s_soc_hsj_3J18A8MY.pdf"},{"id":"ts_11","subj":"ts","exam":"g2_2026_10","examShort":"2026 10월 고2","no":8,"pts":1.5,"unit":"문화와 다양성","tier":"basic","ans":1,"concept":"문화 이해 태도 — 자문화 중심주의 · 문화 사대주의 · 문화 상대주의","solve":"(가) 자문화 중심주의는 국수주의로 흐를 수 있다는 비판을 받아요 → ①.","trap":"문화의 우열을 가리는 절대 기준을 인정하는 쪽은 (가)와 (나)이고, (다) 문화 상대주의만 문화를 그 사회의 환경·맥락에서 봐요.","img":"img/ts_11.jpg","src":"2026 10월 고2 ts 8번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go2/s_soc_hsj_9K18A5GA.pdf"},{"id":"ts_12","subj":"ts","exam":"g2_2026_10","examShort":"2026 10월 고2","no":10,"pts":2.0,"unit":"생활 공간과 사회","tier":"basic","ans":3,"concept":"도시화와 산업 구조 변화 — 이촌향도","solve":"(가)=니제르(1차 산업 중심, 산업화 늦음), (나)=영국(3차 산업 중심, 산업화 이른 나라)이에요. 그래서 (가)의 산업화 시작이 (나)보다 늦어요 → ③.","trap":"이촌향도가 일어나면 도시 인구(A)의 비율은 늘고 촌락 인구(B)의 비율은 줄어요(①은 반대).","img":"img/ts_12.jpg","src":"2026 10월 고2 ts 10번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go2/s_soc_hsj_9K18A5GA.pdf"},{"id":"ts_13","subj":"ts","exam":"g1_2025_06","examShort":"2025 6월 고1","no":10,"pts":2.0,"unit":"문화와 다양성","tier":"boss","ans":5,"concept":"문화 융합(새로운 문화 탄생)과 문화 병존(기존 문화와 공존) 구분","solve":"갑국은 □□소스에 고유 조리법이 더해져 새 음식으로 발전(문화 융합), 을국은 갑국 음악이 기존 음악과 함께 사랑받음(문화 병존). 두 나라 모두 문화의 다양성이 커졌어요 → ⑤.","trap":"①·②는 융합과 병존을 서로 바꿔 적었어요. 갑국은 직접 전파(③), 두 나라 모두 자발적 문화 접변(④)이라 ③·④도 틀려요.","img":"img/ts_13.jpg","src":"2025 6월 고1 ts 10번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/s_soc_hsj_R9XFK188.pdf"},{"id":"ts_14","subj":"ts","exam":"g1_2025_09","examShort":"2025 9월 고1","no":10,"pts":2.5,"unit":"인권 보장과 헌법","tier":"boss","ans":5,"concept":"청소년 노동권 — 근로계약의 당사자, 연소자 보호 규정","solve":"시간당 11,000원 × 7시간 = 1일 77,000원(ㄱ 맞음). 16세 근로자는 본인이 계약 당사자라 법정 대리인이 계약을 대리할 수 없어요(ㄴ 맞음).","trap":"연소자에게는 유해·위험 업무 금지, 야간·휴일 근로 제한 등 보호 규정이 적용돼요. '계약 자유'만 보고 판단하지 않기.","img":"img/ts_14.jpg","src":"2025 9월 고1 ts 10번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/s_soc_hsj_81697BTR_1.pdf"},{"id":"ts_15","subj":"ts","exam":"g1_2025_10","examShort":"2025 10월 고1","no":24,"pts":2.5,"unit":"인권 보장과 헌법","tier":"boss","ans":2,"concept":"롤스의 시민 불복종 — 공개적·비폭력적, 법적 결과 감수, 심각한 부정의에 한정","solve":"가상 편지의 주인공은 롤스예요. 롤스는 시민 불복종을 정의로운 사회로 나아가는 데 기여하는 행위로 봤어요 → ②.","trap":"① 처벌 거부, ④ 비밀리 진행, ⑤ 폭력 수반은 모두 롤스의 조건과 정반대예요. 대상도 '모든' 부정의가 아니라 심각한 부정의에 한정돼요.","img":"img/ts_15.jpg","src":"2025 10월 고1 ts 24번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20251014/go1/s_soc_hsj_3M9Y1UF8_1.pdf"},{"id":"ts_16","subj":"ts","exam":"g1_2026_06","examShort":"2026 6월 고1","no":15,"pts":2.5,"unit":"자연 환경과 인간","tier":"boss","ans":3,"concept":"세계 기후 지역 — 온대(편서풍), 냉대(타이가), 열대(무역풍)","solve":"그래프 해석: (가) 따뜻하고 강수가 고른 온대(런던 A), (나) 겨울 춥고 여름 비 집중인 냉대(이르쿠츠크 C), (다) 연중 더운 열대(키상가니 B). 온대 서안의 (가)는 편서풍의 영향이 커요 → ③.","trap":"이동식 화전(①)은 열대, 타이가(②)는 냉대, 6~8월 강수 집중률은 C가 A보다 높아요(④×).","img":"img/ts_16.jpg","src":"2026 6월 고1 ts 15번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/s_soc_hsj_G617D68W.pdf"},{"id":"ts_17","subj":"ts","exam":"g1_2026_09","examShort":"2026 9월 고1","no":4,"pts":2.5,"unit":"사회 정의와 불평등","tier":"boss","ans":4,"concept":"자유주의적 정의관 — 롤스(무지의 베일·차등의 원칙)와 노직(취득·이전·교정의 원리)","solve":"갑=롤스, 을=노직. ㄱ(가상 상황에서 원칙 도출), ㄷ(공정한 절차의 결과 인정), ㄹ(노직: 재분배 과세 부정)이 그림의 A·B·C에 맞게 짝지어져요 → ④.","trap":"분배 정의에 국가 역할이 필요하다는 입장은 롤스뿐 아니라 노직도 마찬가지라, ㄴ을 A만의 입장으로 보면 안 돼요.","img":"img/ts_17.jpg","src":"2026 9월 고1 ts 4번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/s_soc_hsj_46P6VE5C.pdf"},{"id":"ts_18","subj":"ts","exam":"g2_2026_03","examShort":"2026 3월 고2","no":25,"pts":2.5,"unit":"시장경제와 지속 가능 발전","tier":"boss","ans":5,"concept":"기회비용과 비교 우위 — 기회비용이 작은 재화에 특화해 교역","solve":"갑국 X 1개의 기회비용은 Y 1/2개(㉠), 을국은 Y 2/3개 → X는 갑국이 유리, Y는 을국이 유리해요 → ⑤. (㉡은 6명)","trap":"비교 우위는 '기회비용이 작은 쪽'. 노동자 수(절대 생산량)만 보면 반대로 판단하기 쉬워요.","img":"img/ts_18.jpg","src":"2026 3월 고2 ts 25번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260324/go2/s_soc_hsj_SQN2O2PT.pdf"},{"id":"ts_19","subj":"ts","exam":"g2_2026_06","examShort":"2026 6월 고2","no":16,"pts":2.5,"unit":"문화와 다양성","tier":"boss","ans":2,"concept":"다문화 현황 통계 — 비율(%)과 실제 수(명) 구분해서 읽기","solve":"2017년 외국인 근로자 비율 26.6%가 유학생 6.3%의 4배를 넘어요(ㄱ). 동포 비율이 14.9%→16.7%로 커져 전체 외국인 증가율보다 더 빠르게 늘었어요(ㄷ) → ②.","trap":"결혼 이민자는 비율이 8.6%→7.3%로 줄었지만 총인구와 외국인 비율이 늘어 실제 수는 증가했어요(ㄴ×). 다양해질수록 갈등 가능성은 커져요(ㄹ×).","img":"img/ts_19.jpg","src":"2026 6월 고2 ts 16번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go2/s_soc_hsj_857U3164.pdf"},{"id":"ts_20","subj":"ts","exam":"g2_2026_09","examShort":"2026 9월 고2","no":19,"pts":2.5,"unit":"미래와 지속 가능한 삶","tier":"boss","ans":5,"concept":"인구 변천 모형 4단계와 총부양비","solve":"(가)=앙골라(유소년층 44.6%), (나)=콜롬비아, (다)=네덜란드. 유소년+노년 비율이 가장 큰 (가)의 총부양비가 가장 높아요 → ⑤.","trap":"㉠(2단계)의 원인은 의료 기술 발달·생활 수준 향상이에요. 여성의 사회 활동·산아 제한은 3단계의 출생률 하락과 관련돼요.","img":"img/ts_20.jpg","src":"2026 9월 고2 ts 19번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go2/s_soc_hsj_3J18A8MY.pdf"},{"id":"tg_01","subj":"tg","exam":"g1_2025_06","examShort":"2025 6월 고1","no":1,"pts":1.5,"unit":"과학의 기초","tier":"basic","ans":5,"concept":"측정 = 기준이 되는 양과 비교해 수치와 단위로 나타내기 / 어림 = 어림잡기","solve":"학생 A(측정의 정의), B(저울·자 같은 도구 사용), C(어림의 예) 모두 옳아요 → ⑤.","trap":"측정에는 단위가 꼭 붙고, 어림은 도구 없이 대략 추정하는 것이라는 차이를 놓치지 않기.","img":"img/tg_01.jpg","src":"2025 6월 고1 tg 1번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/g_sci_hsj_2OC55L9Z.pdf"},{"id":"tg_02","subj":"tg","exam":"g1_2025_09","examShort":"2025 9월 고1","no":1,"pts":1.5,"unit":"과학의 기초","tier":"basic","ans":3,"concept":"기본량: 길이·시간·질량·전류·온도 / 유도량: 속력, 부피, 농도 등","solve":"길이·너비(길이), 충전 시간(시간), 주행 가능 거리(길이)는 모두 기본량이에요. 속력(km/h)=길이÷시간 → 유도량 ③.","trap":"'주행 가능 거리'는 이름만 다를 뿐 길이(기본량)예요. 속력과 헷갈리지 않기.","img":"img/tg_02.jpg","src":"2025 9월 고1 tg 1번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/g_sci_hsj_8P7RA2O4_1.pdf"},{"id":"tg_03","subj":"tg","exam":"g1_2025_10","examShort":"2025 10월 고1","no":2,"pts":1.5,"unit":"시스템과 상호작용","tier":"basic","ans":5,"concept":"동물 세포 소기관 — 소포체(합성·수송), 라이보솜(단백질 합성), 세포막(인지질+단백질)","solve":"A=소포체, B=라이보솜, C=세포막이에요. 세 설명이 모두 옳아요 → ⑤.","trap":"'B에서 단백질 합성'이 핵심! 소포체(A)와 라이보솜(B)을 바꿔 읽지 않기.","img":"img/tg_03.jpg","src":"2025 10월 고1 tg 2번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20251014/go1/g_sci_hsj_2JDI6NPE.pdf"},{"id":"tg_04","subj":"tg","exam":"g1_2025_10","examShort":"2025 10월 고1","no":6,"pts":1.5,"unit":"과학의 기초","tier":"basic","ans":4,"concept":"아날로그 신호(연속값)·디지털 신호(0과 1)·센서의 신호 변환","solve":"빛(㉠)은 연속적인 아날로그 신호예요(ㄱ×). 센서가 빛을 전기 신호로 바꿔 속도를 계산(ㄴ○), 설치 후 제한 속도 준수율도 늘었어요(ㄷ○) → ④.","trap":"전광판의 숫자는 디지털이지만 자동차에 쏜 '빛' 자체는 아날로그예요.","img":"img/tg_04.jpg","src":"2025 10월 고1 tg 6번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20251014/go1/g_sci_hsj_2JDI6NPE.pdf"},{"id":"tg_05","subj":"tg","exam":"g1_2026_06","examShort":"2026 6월 고1","no":5,"pts":1.5,"unit":"시스템과 상호작용","tier":"basic","ans":5,"concept":"DNA의 단위체 뉴클레오타이드 = 인산 + 디옥시라이보스(당) + 염기 4종","solve":"DNA의 당은 디옥시라이보스, 염기는 A·T·G·C 4종, 단위체는 세 성분이 1:1:1로 결합한 뉴클레오타이드예요. 세 학생 모두 옳아요 → ⑤.","trap":"RNA의 당은 리보스, DNA는 디옥시라이보스 — 헷갈리기 쉬워요.","img":"img/tg_05.jpg","src":"2026 6월 고1 tg 5번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/g_sci_hsj_J218F86M.pdf"},{"id":"tg_06","subj":"tg","exam":"g1_2026_06","examShort":"2026 6월 고1","no":19,"pts":1.5,"unit":"환경과 에너지","tier":"basic","ans":5,"concept":"물의 순환 — 증발·증산(육상 식물→대기), 유출(육지→바다), 주 에너지원은 태양","solve":"A는 육상 식물에서 대기로 가는 증산(ㄱ○), B는 육지에서 바다로 흐르며 지형을 바꾸는 과정(ㄴ○), 순환은 태양 에너지로 일어나요(ㄷ○) → ⑤.","trap":"증산은 '식물'에서 대기로 가는 과정임을 놓치면 ㄱ을 틀리기 쉬워요.","img":"img/tg_06.jpg","src":"2026 6월 고1 tg 19번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/g_sci_hsj_J218F86M.pdf"},{"id":"tg_07","subj":"tg","exam":"g1_2026_09","examShort":"2026 9월 고1","no":6,"pts":1.5,"unit":"물질과 규칙성","tier":"basic","ans":3,"concept":"별의 진화 — 핵융합으로 철까지 생성, 무거운 별은 초신성 폭발","solve":"중심부에 철이 있으니 태양보다 질량이 큰 별(ㄱ○)이고 초신성 폭발을 할 수 있어요(ㄴ○). 철보다 무거운 원소는 핵융합으로 생기지 않아요(ㄷ×) → ③.","trap":"철은 핵융합으로 만들어지는 가장 무거운 원소. 철보다 무거운 원소는 초신성 폭발 때 만들어져요.","img":"img/tg_07.jpg","src":"2026 9월 고1 tg 6번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/g_sci_hsj_HBD4IQVA.pdf"},{"id":"tg_08","subj":"tg","exam":"g1_2026_10","examShort":"2026 10월 고1","no":3,"pts":1.5,"unit":"과학의 기초","tier":"basic","ans":5,"concept":"부피 측정 도구(계량컵), 어림, 디지털 정보","solve":"㉠ 계량컵은 부피 측정 도구(ㄱ○), ㉡ 양을 가늠하는 것은 어림(ㄴ○), ㉢ 화면에 표시된 남은 시간은 디지털 정보(ㄷ○) → ⑤.","trap":"어림은 '측정 도구 없이' 이미 알고 있는 정보로 양을 가늠하는 것이에요.","img":"img/tg_08.jpg","src":"2026 10월 고1 tg 3번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go1/g_sci_hsj_8YQOW339.pdf"},{"id":"tg_09","subj":"tg","exam":"g2_2026_03","examShort":"2026 3월 고2","no":18,"pts":2.5,"unit":"시스템과 상호작용","tier":"basic","ans":3,"concept":"효소는 활성화에너지를 낮춰 반응을 촉진하고, 반응 후에도 변하지 않고 남아요","solve":"B의 기포에 꺼져 가던 불씨가 살아남 → 산소 있음(ㄱ○). 활성화에너지는 효소가 있는 B가 더 작아요(ㄴ×). 효소는 그대로 남으므로 과산화 수소수를 다시 넣으면 기포가 다시 발생(ㄷ○) → ③.","trap":"활성화에너지가 '커진다'는 ㄴ에 속지 않기. 효소는 반응에서 소모되지 않아요.","img":"img/tg_09.jpg","src":"2026 3월 고2 tg 18번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260324/go2/g_sci_hsj_NAAMI88N.pdf"},{"id":"tg_10","subj":"tg","exam":"g2_2026_06","examShort":"2026 6월 고2","no":4,"pts":1.5,"unit":"과학의 기초","tier":"basic","ans":5,"concept":"디지털 정보·측정값·유도량(속력)","solve":"㉠ 스마트폰 화면의 달리기 결과=디지털 정보(ㄱ○), ㉡ 기록된 값=측정값(ㄴ○), 속력=길이÷시간 유도량(ㄷ○) → ⑤.","trap":"속력은 기본량이 아니에요. 길이와 시간으로부터 유도된 물리량이에요.","img":"img/tg_10.jpg","src":"2026 6월 고2 tg 4번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go2/g_sci_hsj_NK15V199.pdf"},{"id":"tg_11","subj":"tg","exam":"g2_2026_09","examShort":"2026 9월 고2","no":2,"pts":1.5,"unit":"과학의 기초","tier":"basic","ans":1,"concept":"구간 단속은 측정 표준의 활용, 속력은 길이와 시간으로 유도","solve":"10 km를 10분 이내에 통과하면 60 km/h를 넘어 과속이에요. 즉 ㉠은 10보다 작아야 과속이므로 ㄷ은 틀리고, ㄱ만 옳아요 → ①.","trap":"속력은 기본량이 아니라 유도량(ㄴ×). 10분을 '초과'하면 속력은 60 km/h 미만이에요.","img":"img/tg_11.jpg","src":"2026 9월 고2 tg 2번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go2/g_sci_hsj_8LKIGA9B.pdf"},{"id":"tg_12","subj":"tg","exam":"g2_2026_10","examShort":"2026 10월 고2","no":4,"pts":1.5,"unit":"물질과 규칙성","tier":"basic","ans":2,"concept":"주기율표 — 2주기 15족 질소(N)의 전자 배치(안쪽 2개, 바깥 5개)","solve":"㉠은 2주기 15족 원소 질소(N)예요 → 전자 껍질 두 개에 2개, 5개 → ②.","trap":"15족=원자가 전자 5개, 2주기=껍질 2개. ①(2, 7)은 17족 불소형이에요.","img":"img/tg_12.jpg","src":"2026 10월 고2 tg 4번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go2/g_sci_hsj_GU1IOWJT.pdf"},{"id":"tg_13","subj":"tg","exam":"g1_2025_06","examShort":"2025 6월 고1","no":20,"pts":2.0,"unit":"시스템과 상호작용","tier":"boss","ans":3,"concept":"단백질 — 단위체 아미노산, 펩타이드 결합, 종류·순서가 입체 구조 결정","solve":"펩타이드 결합 있음(ㄱ○), ㉠은 아미노산(ㄴ×), 아미노산의 종류·배열 순서가 입체 구조를 결정(ㄷ○) → ③.","trap":"㉠을 뉴클레오타이드로 적은 ㄴ은 핵산의 단위체예요. 단백질과 바꿔치기한 함정.","img":"img/tg_13.jpg","src":"2025 6월 고1 tg 20번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/g_sci_hsj_2OC55L9Z.pdf"},{"id":"tg_14","subj":"tg","exam":"g1_2025_09","examShort":"2025 9월 고1","no":4,"pts":2.0,"unit":"물질과 규칙성","tier":"boss","ans":4,"concept":"방출 스펙트럼과 흡수 스펙트럼의 '선의 위치'를 비교해 원소·천체 대기 파악","solve":"고온의 A는 특정 파장을 방출(ㄱ○). A의 방출선과 B의 흡수선 위치가 달라 서로 다른 원소(ㄴ×). 별 S의 스펙트럼에 B의 흡수선이 있으므로 S 대기에 B가 존재(ㄷ○) → ④.","trap":"방출선과 흡수선의 '위치'가 같아야 같은 원소예요. 이름이 아니라 위치로 비교.","img":"img/tg_14.jpg","src":"2025 9월 고1 tg 4번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/g_sci_hsj_8P7RA2O4_1.pdf"},{"id":"tg_15","subj":"tg","exam":"g1_2026_09","examShort":"2026 9월 고1","no":24,"pts":2.5,"unit":"변화와 다양성","tier":"boss","ans":2,"concept":"지질 시대 — 최초 육상식물(고생대), 화폐석(신생대), 판게아 형성과 대멸종","solve":"최초 육상식물은 고생대(다세포 생물 출현 뒤)라 ㄱ×, 화폐석은 신생대라 ㄴ×. 판게아 형성기의 환경 급변으로 종 수가 급감했어요(ㄷ○) → ②.","trap":"화폐석은 신생대의 표준 화석이에요. 고생대·중생대와 섞지 않기.","img":"img/tg_15.jpg","src":"2026 9월 고1 tg 24번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/g_sci_hsj_HBD4IQVA.pdf"},{"id":"tg_16","subj":"tg","exam":"g1_2026_10","examShort":"2026 10월 고1","no":13,"pts":2.0,"unit":"시스템과 상호작용","tier":"boss","ans":3,"concept":"관성(알짜힘 0 → 운동 상태 유지)과 충격량(힘×시간 = 운동량 변화량)","solve":"정지한 공에 알짜힘이 0이면 계속 정지(ㄱ○). 육상 선수가 곧바로 멈추지 못하는 건 관성(ㄴ○). 글러브가 공을 받는 동안 충돌 시간이 길어지면 평균 힘은 작아져요(ㄷ×) → ③.","trap":"운동량 변화량이 같을 때 충돌 시간이 길수록 평균 힘은 '작아져요'. 커진다고 바꿔 놓은 함정.","img":"img/tg_16.jpg","src":"2026 10월 고1 tg 13번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go1/g_sci_hsj_8YQOW339.pdf"},{"id":"tg_17","subj":"tg","exam":"g2_2026_03","examShort":"2026 3월 고2","no":19,"pts":2.0,"unit":"과학과 미래 사회","tier":"boss","ans":5,"concept":"PCR=핵산 증폭, 빅데이터 활용의 윤리 원칙, 유행 예측","solve":"PCR은 핵산을 이용(ㄱ○), 대규모 자료 연구에는 윤리 원칙이 필요(ㄴ○), 빅데이터로 유행 시기를 예측할 수 있어요(ㄷ○) → ⑤.","trap":"시기·지역·연령별 자료를 다룰 때 특정 집단에 대한 낙인·차별이 생기지 않도록 주의해야 해요.","img":"img/tg_17.jpg","src":"2026 3월 고2 tg 19번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260324/go2/g_sci_hsj_NAAMI88N.pdf"},{"id":"tg_18","subj":"tg","exam":"g2_2026_06","examShort":"2026 6월 고2","no":25,"pts":2.5,"unit":"과학과 미래 사회","tier":"boss","ans":5,"concept":"산점도와 추세선으로 두 변수의 관계 읽기","solve":"A(수온 편차 최소)일 때 ㉠은 음수(ㄱ○), ㉡(해면 기압 편차)은 A일 때가 B일 때보다 큼(ㄴ○), ㉠이 커질수록 ㉡이 작아지는 경향(ㄷ○) → ⑤.","trap":"추세선이 오른쪽 아래로 기울면 음의 상관관계예요. 방향을 헷갈리지 않기.","img":"img/tg_18.jpg","src":"2026 6월 고2 tg 25번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go2/g_sci_hsj_NK15V199.pdf"},{"id":"tg_19","subj":"tg","exam":"g2_2026_09","examShort":"2026 9월 고2","no":18,"pts":1.5,"unit":"변화와 다양성","tier":"boss","ans":5,"concept":"생물다양성 3요소 — 생태계다양성(㉠) · 종다양성 · 유전적 다양성(㉡)","solve":"서식 환경이 다양하면(㉠) 종다양성도 높아요(ㄱ○). 눈동자 색 차이는 유전적 다양성(ㄴ○). 수온(비생물요소)이 분홍돌고래(생물요소)에 영향을 줌(ㄷ○) → ⑤.","trap":"㉠과 ㉡을 바꿔 읽지 않기: 서식 환경의 다양함은 생태계다양성, 같은 종 안의 차이는 유전적 다양성이에요.","img":"img/tg_19.jpg","src":"2026 9월 고2 tg 18번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go2/g_sci_hsj_8LKIGA9B.pdf"},{"id":"tg_20","subj":"tg","exam":"g2_2026_10","examShort":"2026 10월 고2","no":10,"pts":2.0,"unit":"환경과 에너지","tier":"boss","ans":1,"concept":"엘니뇨 — 무역풍 약화 → 동태평양 수온 상승·구름 증가, 서태평양은 반대","solve":"(가)는 서태평양(A) 구름이 많고 (나)는 동태평양 구름이 많아요 → (가) 평상시, (나) 엘니뇨. 옳은 것은 ㄱ뿐 → ①.","trap":"엘니뇨 때는 무역풍이 '약해져요'. (나)를 평상시로 본 ㄴ, (가)가 무역풍이 더 약하다는 ㄷ은 틀려요.","img":"img/tg_20.jpg","src":"2026 10월 고2 tg 10번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go2/g_sci_hsj_GU1IOWJT.pdf"},{"id":"kh_01","subj":"kh","exam":"g1_2025_06","examShort":"2025 6월 고1","no":1,"pts":2.0,"unit":"고대","tier":"basic","ans":2,"concept":"신석기 시대 — 빗살무늬 토기, 갈돌·갈판, 움집, 농경·목축 시작","solve":"빗살무늬 토기·간석기·움집 → 신석기 시대. 농경과 목축이 시작됐어요 → ②.","trap":"비파형 동검(③)은 청동기, 철제 농기구(④)는 철기, 영고(⑤)는 부여의 제천 행사예요.","img":"img/kh_01.jpg","src":"2025 6월 고1 kh 1번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/s_his_1_hsj_J324I9OJ.pdf"},{"id":"kh_02","subj":"kh","exam":"g1_2025_06","examShort":"2025 6월 고1","no":20,"pts":2.0,"unit":"조선","tier":"basic","ans":1,"concept":"정조 — 규장각 육성, 초계문신제, 장용영, 수원 화성","solve":"사도세자 묘 이장·수원 화성 → 정조. 규장각을 육성했어요 → ①.","trap":"영정법은 인조(②), 경국대전은 성종(③), 농사직설은 세종(④), 독서삼품과는 원성왕(⑤)이에요.","img":"img/kh_02.jpg","src":"2025 6월 고1 kh 20번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/s_his_1_hsj_J324I9OJ.pdf"},{"id":"kh_03","subj":"kh","exam":"g1_2025_09","examShort":"2025 9월 고1","no":3,"pts":2.0,"unit":"조선","tier":"basic","ans":5,"concept":"조광조 — 사림의 여론, 훈구 공훈 삭제, 현량과, 기묘사화","solve":"중종 때 사헌부 대사헌, 훈구 세력 공훈 삭제를 추진하다 기묘사화로 유배 → 조광조. 현량과 실시를 건의했어요 → ⑤.","trap":"호포제는 흥선 대원군(①), 청해진은 장보고(②), 서경 천도는 묘청(③), 위화도 회군은 이성계(④)예요.","img":"img/kh_03.jpg","src":"2025 9월 고1 kh 3번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/s_his_1_hsj_66IB7K9E_1.pdf"},{"id":"kh_04","subj":"kh","exam":"g1_2025_10","examShort":"2025 10월 고1","no":1,"pts":2.0,"unit":"고대","tier":"basic","ans":1,"concept":"백제 — 고이왕의 한강 유역 장악 → 장수왕에 한성 함락 → 사비 천도(성왕)","solve":"고이왕·장수왕·진흥왕이 나오는 한강 유역 이야기 → 백제. 성왕 때 사비로 천도했어요 → ①.","trap":"8조법은 고조선(②), 해동성국은 발해(③), 6조 직계제는 조선 태종(④), 사출도는 부여(⑤)예요.","img":"img/kh_04.jpg","src":"2025 10월 고1 kh 1번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20251014/go1/s_his_1_hsj_3441G735.pdf"},{"id":"kh_05","subj":"kh","exam":"g1_2026_06","examShort":"2026 6월 고1","no":3,"pts":2.0,"unit":"고려","tier":"basic","ans":2,"concept":"의천 — 교관겸수, 속장경 간행, 해동 천태종 창시","solve":"교관겸수·속장경·대각국사 → 의천. 교종 중심으로 선종을 통합하려 해동 천태종을 창시했어요 → ②.","trap":"삼국유사는 일연(①), 수선사 결사는 지눌(③), 왕오천축국전은 혜초(④), 서경 천도는 묘청(⑤)이에요.","img":"img/kh_05.jpg","src":"2026 6월 고1 kh 3번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/s_his_1_hsj_8KTXZ4YZ.pdf"},{"id":"kh_06","subj":"kh","exam":"g1_2026_06","examShort":"2026 6월 고1","no":4,"pts":2.0,"unit":"고대","tier":"basic","ans":1,"concept":"신라 — 마립간 칭호(내물왕), 골품제","solve":"경주 천마총 금관·마립간 왕호 → 신라. 골품에 따라 활동 범위를 제한한 골품제를 운영했어요 → ①.","trap":"도병마사는 고려(②), 5경 15부 62주는 발해(③), 의정부 서사제는 조선 성종(④), 사출도는 부여(⑤)예요.","img":"img/kh_06.jpg","src":"2026 6월 고1 kh 4번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/s_his_1_hsj_8KTXZ4YZ.pdf"},{"id":"kh_07","subj":"kh","exam":"g1_2026_09","examShort":"2026 9월 고1","no":3,"pts":2.0,"unit":"조선","tier":"basic","ans":2,"concept":"임진왜란(1592~1598) — 진주 대첩(김시민), 한산도 대첩(이순신), 의병","solve":"1592년 일본 침략·진주 대첩 → 임진왜란. 이순신이 한산도에서 승리했어요 → ②.","trap":"광성보(어재연)·문수산성(한성근)은 신미양요(①·④), 남한산성은 병자호란(③), 귀주 대첩은 거란 침입(⑤)이에요.","img":"img/kh_07.jpg","src":"2026 9월 고1 kh 3번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/s_his_1_hsj_H8M7CPK2.pdf"},{"id":"kh_08","subj":"kh","exam":"g1_2026_10","examShort":"2026 10월 고1","no":1,"pts":2.0,"unit":"고대","tier":"basic","ans":4,"concept":"청동기 — 계급 발생·군장 출현, 고인돌, 반달 돌칼, 비파형 동검","solve":"계급·군장·고인돌·반달 돌칼 → 청동기 시대. 비파형 동검이 제작됐어요 → ④.","trap":"국학은 발해(①은 신라 학설도 있으나 여기선 오답), 삼국사기는 고려(②), 훈민정음은 조선(③), 조사 시찰단은 개항기(⑤).","img":"img/kh_08.jpg","src":"2026 10월 고1 kh 1번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go1/s_his_1_hsj_24R1F67A.pdf"},{"id":"kh_09","subj":"kh","exam":"g2_2026_03","examShort":"2026 3월 고2","no":8,"pts":2.0,"unit":"근대","tier":"basic","ans":2,"concept":"동학 농민 운동 — 고부 봉기 → 전주 화약 → 집강소·폐정 개혁 → 우금치","solve":"전봉준·고부 봉기·황토현·우금치 → 동학 농민 운동. 전주 화약 뒤 집강소를 두고 폐정 개혁을 추진했어요 → ②.","trap":"신간회는 1927년(①), 노비안검법은 고려 광종(③), 4·13 호헌은 1987년(④), 대성 학교는 신민회(⑤)예요.","img":"img/kh_09.jpg","src":"2026 3월 고2 kh 8번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260324/go2/s_his_hsj_C4V4WNI9.pdf"},{"id":"kh_10","subj":"kh","exam":"g2_2026_06","examShort":"2026 6월 고2","no":4,"pts":2.0,"unit":"조선","tier":"basic","ans":4,"concept":"태조 이성계 — 위화도 회군 → 조선 건국 → 한양 천도 → 종묘","solve":"조선을 건국하고 한양으로 천도한 인물 → 태조 이성계. 위화도 회군을 단행했어요 → ④.","trap":"불교 공인은 신라 법흥왕(①), 균역법은 영조(②), 후삼국 통일은 고려 태조(③), 산둥반도 공격은 발해 무왕(⑤)이에요.","img":"img/kh_10.jpg","src":"2026 6월 고2 kh 4번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go2/s_his_1_hsj_D6QXBJM9.pdf"},{"id":"kh_11","subj":"kh","exam":"g2_2026_09","examShort":"2026 9월 고2","no":7,"pts":2.0,"unit":"일제강점기","tier":"basic","ans":5,"concept":"3·1 운동(1919) — 최대 규모 민족 운동, 대한민국 임시 정부 수립에 영향","solve":"유관순·1919년 최대 규모 민족 운동 → 3·1 운동. 임시 정부 수립에 영향을 줬어요 → ⑤.","trap":"만인소(①)는 조선책략 반발, 신탁 통치 반대(②)는 해방 후, 삼정이정청(③)은 임술 농민 봉기, 을미의병(④)이에요.","img":"img/kh_11.jpg","src":"2026 9월 고2 kh 7번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go2/s_his_1_hsj_LO8B868U.pdf"},{"id":"kh_12","subj":"kh","exam":"g2_2026_10","examShort":"2026 10월 고2","no":2,"pts":3.0,"unit":"고려","tier":"basic","ans":5,"concept":"고려 성종 — 시무 28조 수용, 12목에 지방관 파견, 유교 이념 통치 체제","solve":"최승로의 시무 28조·12목 설치 → 성종. 유교 이념을 바탕으로 통치 체제를 정비했어요 → ⑤.","trap":"탕평은 영조·정조(①), 쌍성총관부 공격은 공민왕(②), 대한국 국제는 고종(③), 준왕을 몰아낸 사람은 위만(④)이에요.","img":"img/kh_12.jpg","src":"2026 10월 고2 kh 2번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go2/s_his_1_hsj_5O2KD63N.pdf"},{"id":"kh_13","subj":"kh","exam":"g1_2025_09","examShort":"2025 9월 고1","no":10,"pts":3.0,"unit":"근대","tier":"boss","ans":3,"concept":"을사늑약(1905) — 외교권 박탈, 통감부 설치, 헤이그 특사 파견의 배경","solve":"외교권을 빼앗고 고종이 재가하지 않은 조약 → 을사늑약. 그 불법성을 알리려 헤이그 특사를 파견했어요 → ③.","trap":"비변사는 16세기(①), 강동 6주는 서희(②), 부산 외 2개 항구 개항은 강화도 조약(④), 청·일 양군 철수는 톈진 조약(⑤)이에요.","img":"img/kh_13.jpg","src":"2025 9월 고1 kh 10번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/s_his_1_hsj_66IB7K9E_1.pdf"},{"id":"kh_14","subj":"kh","exam":"g1_2025_10","examShort":"2025 10월 고1","no":17,"pts":3.0,"unit":"일제강점기","tier":"boss","ans":5,"concept":"의열단 — 김원봉 주도(만주), 의열 투쟁, 『조선 혁명 선언』이 활동 지침","solve":"김원봉·김지섭의 의거 → 의열단. 신채호가 쓴 『조선 혁명 선언』을 활동 지침으로 삼았어요 → ⑤.","trap":"별기군은 개화 정책(①), 신흥 강습소는 이회영(②), 연통제·교통국은 임시 정부(③), 청산리 전투는 독립군 연합 부대(④)예요.","img":"img/kh_14.jpg","src":"2025 10월 고1 kh 17번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20251014/go1/s_his_1_hsj_3441G735.pdf"},{"id":"kh_15","subj":"kh","exam":"g1_2026_09","examShort":"2026 9월 고1","no":20,"pts":3.0,"unit":"일제강점기","tier":"boss","ans":5,"concept":"민족 말살 통치(1930~40년대) — 국가 총동원법, 강제 동원, 황국 신민 서사 암송","solve":"국가 총동원법·위안부 강제 동원 → 민족 말살 통치 시기. 황국 신민 서사 암송을 강요했어요 → ⑤.","trap":"주자감은 발해(①), 통리기무아문은 1880년(②), 22담로는 백제(③), 헌병 경찰은 1910년대 무단 통치(④)예요.","img":"img/kh_15.jpg","src":"2026 9월 고1 kh 20번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/s_his_1_hsj_H8M7CPK2.pdf"},{"id":"kh_16","subj":"kh","exam":"g1_2026_10","examShort":"2026 10월 고1","no":20,"pts":3.0,"unit":"일제강점기","tier":"boss","ans":4,"concept":"한국광복군 — 임시 정부 정규군(충칭), OSS와 국내 진공 작전, 인도·미얀마 전선","solve":"김구 주관 충칭 성립식·OSS 협력 → 한국광복군. 인도·미얀마 전선에 투입됐어요 → ④.","trap":"4군 6진은 세종(①), 이토 히로부미 처단은 안중근(②), 이순신은 조선 수군(③), 봉오동 전투는 독립군 연합(⑤)이에요.","img":"img/kh_16.jpg","src":"2026 10월 고1 kh 20번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go1/s_his_1_hsj_24R1F67A.pdf"},{"id":"kh_17","subj":"kh","exam":"g2_2026_03","examShort":"2026 3월 고2","no":17,"pts":3.0,"unit":"현대","tier":"boss","ans":3,"concept":"5·18 민주화 운동(1980) — 신군부 세력 퇴진 요구, 계엄군의 무력 진압","solve":"1980년 계엄군·전남 도청 → 5·18 민주화 운동. 시민들은 신군부 세력의 퇴진을 요구했어요 → ③.","trap":"신진 사대부는 조선 건국(①), 홍범 14조는 갑오개혁(②), 이승만 사임은 4·19 혁명(④), 모스크바 결정 반발은 신탁 통치 반대 운동(⑤)이에요.","img":"img/kh_17.jpg","src":"2026 3월 고2 kh 17번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260324/go2/s_his_hsj_C4V4WNI9.pdf"},{"id":"kh_18","subj":"kh","exam":"g2_2026_06","examShort":"2026 6월 고2","no":17,"pts":3.0,"unit":"현대","tier":"boss","ans":4,"concept":"박정희 정부 — 경제 개발 5개년 계획, 경부고속도로, 저임금·노동권 제한","solve":"3선 개헌(1969) 이듬해=1970년, 경부고속도로 완공·전태일 분신 → 박정희 정부. 경제 개발 5개년 계획을 시행했어요 → ④.","trap":"관료전은 신라 신문왕(①), 동양 척식 주식회사는 대한 제국(②), 상평통보는 조선 후기(③), 3저 호황은 전두환 정부(⑤)예요.","img":"img/kh_18.jpg","src":"2026 6월 고2 kh 17번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260604/go2/s_his_1_hsj_D6QXBJM9.pdf"},{"id":"kh_19","subj":"kh","exam":"g2_2026_09","examShort":"2026 9월 고2","no":17,"pts":3.0,"unit":"현대","tier":"boss","ans":1,"concept":"6·25 전쟁 — 인천 상륙 작전으로 전세 역전 → 중국군 참전","solve":"인천 상륙 작전·맥아더 → 6·25 전쟁. 이후 중국군이 참전했어요 → ①.","trap":"강화도 천도는 고려(②), 훈련도감은 임진왜란(③), 한일 의정서는 러일 전쟁기(④), 자유시 참변은 1921년(⑤)이에요.","img":"img/kh_19.jpg","src":"2026 9월 고2 kh 17번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20260902/go2/s_his_1_hsj_LO8B868U.pdf"},{"id":"kh_20","subj":"kh","exam":"g2_2026_10","examShort":"2026 10월 고2","no":18,"pts":3.0,"unit":"현대","tier":"boss","ans":5,"concept":"제1차 남북 정상 회담(2000, 김대중 정부) — 6·15 남북 공동 선언 채택","solve":"평양에서 열린 최초의 남북 정상 회담·6·15 선언 → 2000년 → 연표 (마) ⑤.","trap":"국권 피탈 1910, 청산리 대첩 1920, 8·15 광복 1945, 7·4 남북 공동 성명 1972, 남북 기본 합의서 1991, 평창 동계 올림픽 2018이에요.","img":"img/kh_20.jpg","src":"2026 10월 고2 kh 18번","link":"https://wdown.ebsi.co.kr/W61001/01exam/20261020/go2/s_his_1_hsj_5O2KD63N.pdf"}];
+  var BY_ID = {};
+  QS.forEach(function (q, i) { q.idx = i + 1; BY_ID[q.id] = q; });
+
+  var SUBJ = {
+    ts: { ko: '통합사회', mode: 'ts', color: '#4338CA', soft: '#ECEBFF', body: '#A5B4FC', stroke: '#4338CA' },
+    tg: { ko: '통합과학', mode: 'tg', color: '#0F766E', soft: '#D5FBF1', body: '#5EEAD4', stroke: '#0F766E' },
+    kh: { ko: '한국사', mode: 'kh', color: '#B45309', soft: '#FEF3C7', body: '#FCD34D', stroke: '#B45309' }
+  };
+  function idsOf(subj, tier) {
+    return QS.filter(function (q) { return q.subj === subj && (!tier || q.tier === tier); }).map(function (q) { return q.id; });
+  }
+  var MODES = {
+    ts: { label: '통합사회 20제', list: idsOf('ts') },
+    tg: { label: '통합과학 20제', list: idsOf('tg') },
+    kh: { label: '한국사 20제', list: idsOf('kh') },
+    all: { label: '전체 도전 60제', list: QS.map(function (q) { return q.id; }) }
+  };
+  var GRADE_RANK = { C: 1, B: 2, A: 3, S: 4 };
+  var CIRCLE = ['①', '②', '③', '④', '⑤'];
+
+  /* ───────────── 저장소 (ttk1.*) ───────────── */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  var K = {
+    done: function (id) { return 'ttk1.done.' + id; },
+    wrong: function (id) { return 'ttk1.wrong.' + id; },
+    combo: function (mode) { return 'ttk1.combo.' + mode; },
+    grade: function (mode) { return 'ttk1.grade.' + mode; },
+    clear: function (mode) { return 'ttk1.clear.' + mode; },
+    exp: function (subj) { return 'ttk1.exp.' + subj; },
+  };
+
+  /* ───────────── 공통 ───────────── */
+  var $ = function (id) { return document.getElementById(id); };
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1900);
+  }
+  function show(viewId) {
+    ['view-home', 'view-battle', 'view-result', 'view-wrong'].forEach(function (v) {
+      $(v).hidden = (v !== viewId);
+    });
+    window.scrollTo(0, 0);
+  }
+  function srcLabel(q) {
+    return EXAMS[q.exam].short + ' ' + SUBJ[q.subj].ko + ' ' + q.no + '번 · ' + EXAMS[q.exam].org;
+  }
+
+  /* 소리 — AudioContext가 있는 기기에서만, 아주 작게 */
+  var ac = null;
+  function tone(freq, dur, delay, type) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!ac) ac = new AC();
+      var t0 = ac.currentTime + (delay || 0);
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'triangle';
+      o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.055, t0 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t0); o.stop(t0 + dur + 0.02);
+    } catch (e) {}
+  }
+  function sfxRight() { tone(660, 0.09, 0); tone(990, 0.14, 0.08); }
+  function sfxWrong() { tone(220, 0.2, 0, 'sawtooth'); tone(165, 0.26, 0.12, 'sawtooth'); }
+  function sfxCombo(n) { if (n >= 2) tone(1180 + Math.min(n, 8) * 60, 0.12, 0.16); }
+
+  /* ───────────── 몬스터 SVG (과목별) ───────────── */
+  function monsterSVG(subj, boss) {
+    var u = SUBJ[subj];
+    var fill = u.body, stroke = u.stroke;
+    var crown = boss
+      ? '<path d="M38 20 L48 2 L60 14 L72 2 L82 20 Z" fill="#FBBF24" stroke="#B45309" stroke-width="3.5" stroke-linejoin="round"/><circle cx="48" cy="4" r="3" fill="#FDE68A"/><circle cx="72" cy="4" r="3" fill="#FDE68A"/><circle cx="60" cy="14" r="3" fill="#FDE68A"/>'
+      : '';
+    var inner;
+    if (subj === 'ts') {
+      inner =
+        '<ellipse cx="60" cy="96" rx="35" ry="6" fill="#221E4F" opacity=".12"/>' +
+        '<circle cx="60" cy="62" r="35" fill="' + fill + '" stroke="' + stroke + '" stroke-width="4"/>' +
+        '<path d="M36 46q9-9 21-5 9 3 11 11-8 2-13 8-11 5-19-3-4-6 0-11z" fill="#34D399" opacity=".8"/>' +
+        '<path d="M64 74q10-2 17 6-5 9-16 6-6-4-1-12z" fill="#34D399" opacity=".8"/>' +
+        '<ellipse cx="46" cy="40" rx="9" ry="5" fill="#fff" opacity=".45" transform="rotate(-22 46 40)"/>' +
+        '<circle cx="47" cy="60" r="7.5" fill="#221E4F"/><circle cx="73" cy="60" r="7.5" fill="#221E4F"/>' +
+        '<circle cx="49.5" cy="57" r="2.5" fill="#fff"/><circle cx="75.5" cy="57" r="2.5" fill="#fff"/>' +
+        '<path d="M52 76q8 7 16 0" fill="none" stroke="#221E4F" stroke-width="3.6" stroke-linecap="round"/>';
+    } else if (subj === 'tg') {
+      inner =
+        '<ellipse cx="60" cy="96" rx="33" ry="6" fill="#221E4F" opacity=".12"/>' +
+        '<path d="M50 22h20v10l16 36a9 9 0 0 1-8 14H42a9 9 0 0 1-8-14l16-36z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+        '<path d="M40 66q20 9 40 0l8 16a8 8 0 0 1-7 12H39a8 8 0 0 1-7-12z" fill="#34D399" opacity=".55"/>' +
+        '<circle cx="48" cy="64" r="7" fill="#221E4F"/><circle cx="72" cy="64" r="7" fill="#221E4F"/>' +
+        '<circle cx="50.5" cy="61" r="2.4" fill="#fff"/><circle cx="74.5" cy="61" r="2.4" fill="#fff"/>' +
+        '<path d="M53 78q7 6 14 0" fill="none" stroke="#221E4F" stroke-width="3.4" stroke-linecap="round"/>' +
+        '<circle cx="46" cy="84" r="3" fill="#fff" opacity=".8"/><circle cx="58" cy="88" r="2.2" fill="#fff" opacity=".8"/>';
+    } else {
+      inner =
+        '<ellipse cx="60" cy="96" rx="33" ry="6" fill="#221E4F" opacity=".12"/>' +
+        '<path d="M24 72c0-20 16-36 36-36s36 16 36 36c0 13-16 19-36 19s-36-6-36-19z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+        '<ellipse cx="60" cy="44" rx="42" ry="7" fill="#221E4F"/>' +
+        '<path d="M43 44c0-16 5-25 17-28 12 3 17 12 17 28z" fill="#221E4F"/>' +
+        '<ellipse cx="46" cy="52" rx="9" ry="5" fill="#fff" opacity=".45" transform="rotate(-22 46 52)"/>' +
+        '<circle cx="47" cy="68" r="7.5" fill="#221E4F"/><circle cx="73" cy="68" r="7.5" fill="#221E4F"/>' +
+        '<circle cx="49.5" cy="65" r="2.5" fill="#fff"/><circle cx="75.5" cy="65" r="2.5" fill="#fff"/>' +
+        '<path d="M51 83q9 7 18 0" fill="none" stroke="#221E4F" stroke-width="3.6" stroke-linecap="round"/>';
+    }
+    return '<svg viewBox="0 0 120 104" aria-hidden="true">' + inner + crown + '</svg><span class="slash"></span>';
+  }
+  function monsterInfo(subj, boss) {
+    var names = {
+      ts: ['통사 너구리', '통사 대왕'],
+      tg: ['실험실 슬라임', '원자 대마왕'],
+      kh: ['역사 도깨비', '역사 대마왕']
+    };
+    var n = names[subj];
+    return boss ? n[1] : n[0];
+  }
+
+  function heartSVG(full) {
+    if (full) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9C.9 8.7 2.6 5 6.2 5c2.1 0 3.6 1.2 4.4 2.6h2.8C14.2 6.2 15.7 5 17.8 5c3.6 0 5.3 3.7 3.8 7-2.1 4.4-9.6 9-9.6 9z" fill="#FB7185" stroke="#E11D48" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+    }
+    return '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9C.9 8.7 2.6 5 6.2 5c2.1 0 3.6 1.2 4.4 2.6h2.8C14.2 6.2 15.7 5 17.8 5c3.6 0 5.3 3.7 3.8 7-2.1 4.4-9.6 9-9.6 9z" fill="none" stroke="#B9B3C8" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  }
+
+  /* ───────────── 상태 ───────────── */
+  var run = null;           // 진행 중인 판
+  var lastMode = null;      // 결과 화면에서 "다시 도전"
+  var answered = false;
+  var advanceTimer = null;
+  var fbOpen = false;
+
+  function getWrongIds() {
+    return QS.filter(function (q) { return lsGet(K.wrong(q.id)) !== null; }).map(function (q) { return q.id; });
+  }
+  function getDoneIds(subj) {
+    return QS.filter(function (q) { return (!subj || q.subj === subj) && lsGet(K.done(q.id)) === '1'; }).map(function (q) { return q.id; });
+  }
+  function bestGradeAny() {
+    var best = '';
+    Object.keys(MODES).forEach(function (m) {
+      var g = lsGet(K.grade(m)) || '';
+      if (g && (!best || GRADE_RANK[g] > GRADE_RANK[best])) best = g;
+    });
+    return best;
+  }
+  function bestComboAny() {
+    var best = 0;
+    Object.keys(MODES).forEach(function (m) {
+      var c = Number(lsGet(K.combo(m)) || 0) || 0;
+      if (c > best) best = c;
+    });
+    return best;
+  }
+  function totalExp() {
+    return ['ts', 'tg', 'kh'].reduce(function (s, k) { return s + (Number(lsGet(K.exp(k)) || 0) || 0); }, 0);
+  }
+
+  /* ───────────── 홈 ───────────── */
+  function renderHome() {
+    var bg = bestGradeAny();
+    $('st-grade').textContent = bg || '–';
+    $('st-grade').className = bg === 'S' ? 'grade-s' : '';
+    $('st-combo').textContent = bestComboAny();
+    $('st-exp').textContent = totalExp();
+    var done = getDoneIds().length;
+    $('st-done-t').textContent = done + ' / ' + QS.length;
+    $('st-done').style.width = (done / QS.length * 100) + '%';
+    ['ts', 'tg', 'kh'].forEach(function (k) {
+      var d = getDoneIds(k).length;
+      var tot = idsOf(k).length;
+      $('cnt-' + k).textContent = d;
+      $('sp-' + k + '-t').textContent = d + ' / ' + tot;
+      $('sp-' + k).style.width = (tot ? d / tot * 100 : 0) + '%';
+    });
+    $('wb-count').textContent = getWrongIds().length;
+  }
+
+  /* ───────────── 판 시작 ───────────── */
+  function isBossQ(q) { return q.tier === 'boss'; }
+  function stageLabel(mode, q) {
+    if (mode === 'all') return q.subj.toUpperCase ? SUBJ[q.subj].ko + (isBossQ(q) ? ' · 실전·보스' : ' · 기본') : '';
+    return isBossQ(q) ? '실전·보스 8제' : '기본 12제';
+  }
+  function startRun(mode, ids) {
+    var list = ids && ids.length ? ids.slice() : MODES[mode].list.slice();
+    if (!list.length) { toast('도전할 문제가 없어요'); return; }
+    lastMode = mode;
+    var modeKey = (mode === 'all' ? Object.keys(MODES) : [mode]);
+    run = {
+      mode: mode, ids: list, idx: 0,
+      correct: 0, combo: 0, maxCombo: 0, hearts: 5,
+      exp: 0, maxExp: list.reduce(function (s, id) { return s + BY_ID[id].pts; }, 0) * 10,
+      wrong: [], picked: null
+    };
+    answered = false;
+    closeFeedback(true);
+    show('view-battle');
+    renderBattle(true);
+  }
+
+  function renderBattle(fresh) {
+    var q = BY_ID[run.ids[run.idx]];
+    var u = SUBJ[q.subj];
+    var boss = isBossQ(q);
+    answered = false;
+    run.picked = null;
+
+    $('bt-stage').textContent = stageLabel(run.mode, q);
+    $('bt-count').textContent = (run.idx + 1) + ' / ' + run.ids.length;
+    $('stage-bar').style.width = ((run.idx) / run.ids.length * 100) + '%';
+
+    // 하트
+    var hh = '';
+    for (var i = 0; i < 5; i++) hh += heartSVG(i < run.hearts);
+    $('hearts').innerHTML = hh;
+
+    // 콤보 · EXP
+    var combo = $('combo');
+    combo.textContent = '콤보 ' + run.combo;
+    combo.classList.toggle('zero', run.combo === 0);
+    $('exp-bar').style.width = (run.maxExp ? (run.exp / run.maxExp * 100) : 0) + '%';
+    $('exp-val').textContent = run.exp;
+
+    // 몬스터
+    var mon = $('monster');
+    mon.className = 'monster enter';
+    mon.innerHTML = monsterSVG(q.subj, boss);
+    $('mon-name').textContent = monsterInfo(q.subj, boss);
+    $('mon-tag').textContent = boss ? 'BOSS · 실전·보스' : '기본 몬스터';
+    $('hp-bar').className = 'hp-bar' + (boss ? ' boss' : '');
+    $('hp-fill').className = '';
+    $('hp-fill').style.width = '100%';
+    $('hp-txt').textContent = '100';
+    $('dmg').classList.remove('go');
+
+    // 문제 카드
+    $('qimg').src = q.img;
+    $('qimg').alt = srcLabel(q) + ' 문제';
+    $('qtag').textContent = u.ko + ' · ' + q.unit + ' · ' + q.pts + '점';
+    $('qtag').style.color = u.color;
+    $('qtag').style.background = u.soft;
+    $('qno').textContent = EXAMS[q.exam].short + ' ' + q.no + '번';
+    var chs = $('choices').children;
+    for (var c = 0; c < chs.length; c++) {
+      chs[c].disabled = false;
+      chs[c].className = 'ch';
+    }
+  }
+
+  /* ───────────── 답 고르기 ───────────── */
+  function choose(n) {
+    if (!run || answered || fbOpen) return;
+    var q = BY_ID[run.ids[run.idx]];
+    var ok = (n === q.ans);
+    answered = true;
+    run.picked = n;
+
+    var chs = $('choices').children;
+    for (var c = 0; c < chs.length; c++) {
+      chs[c].disabled = true;
+      if ((c + 1) === q.ans) chs[c].classList.add('right');
+      else if ((c + 1) === n) chs[c].classList.add('wrong');
+      else chs[c].classList.add('dim');
+    }
+
+    if (ok) {
+      run.correct++;
+      run.combo++;
+      if (run.combo > run.maxCombo) run.maxCombo = run.combo;
+      run.exp += q.pts * 10;
+      lsSet(K.exp(q.subj), String((Number(lsGet(K.exp(q.subj)) || 0) || 0) + q.pts * 10));
+      lsSet(K.done(q.id), '1');
+      var comboEl = $('combo');
+      comboEl.textContent = '콤보 ' + run.combo;
+      comboEl.classList.remove('zero');
+      comboEl.classList.add('pop');
+      setTimeout(function () { comboEl.classList.remove('pop'); }, 180);
+      $('exp-bar').style.width = (run.exp / run.maxExp * 100) + '%';
+      $('exp-val').textContent = run.exp;
+
+      // 몬스터 타격
+      var mon = $('monster');
+      mon.classList.remove('enter');
+      mon.classList.add('hit');
+      setTimeout(function () { mon.classList.add('ko'); mon.classList.remove('hit'); }, 80);
+      $('hp-fill').style.width = '0%';
+      $('hp-txt').textContent = '0';
+      var d = $('dmg');
+      d.textContent = '−' + (q.pts * 100) + ' EXP';
+      d.classList.remove('go');
+      void d.offsetWidth;
+      d.classList.add('go');
+
+      sfxRight();
+      sfxCombo(run.combo);
+
+      // 오답 도감 졸업
+      var hadWrong = lsGet(K.wrong(q.id)) !== null;
+      if (hadWrong) {
+        lsDel(K.wrong(q.id));
+        toast('정답! 오답 도감에서 졸업했어요');
+      } else if (run.combo >= 3) {
+        toast(run.combo + '콤보! 몬스터를 쓰러뜨렸어요');
+      }
+
+      advanceTimer = setTimeout(function () { nextQuestion(); }, 950);
+    } else {
+      run.combo = 0;
+      run.hearts = Math.max(0, run.hearts - 1);
+      run.wrong.push(q.id);
+      var prev = null;
+      try { prev = JSON.parse(lsGet(K.wrong(q.id)) || 'null'); } catch (e) { prev = null; }
+      lsSet(K.wrong(q.id), JSON.stringify({ t: Date.now(), c: (prev && prev.c ? prev.c : 0) + 1 }));
+
+      // 하트 갱신
+      var hh = '';
+      for (var i = 0; i < 5; i++) hh += heartSVG(i < run.hearts);
+      $('hearts').innerHTML = hh;
+      var comboEl2 = $('combo');
+      comboEl2.textContent = '콤보 0';
+      comboEl2.classList.add('zero');
+
+      // 몬스터의 반격
+      var arena = $('arena');
+      arena.animate && arena.animate(
+        [{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }],
+        { duration: 260, iterations: 1 }
+      );
+      sfxWrong();
+      setTimeout(function () { openFeedback(q); }, 260);
+    }
+  }
+
+  function nextQuestion() {
+    if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+    closeFeedback(true);
+    run.idx++;
+    if (run.idx >= run.ids.length) { showResult(); return; }
+    renderBattle(true);
+  }
+
+  /* ───────────── 오답 피드백 ───────────── */
+  function anchorKey(q) { return q.exam + '|' + q.subj; }
+  function placeAnchor(slotId, key) {
+    var slot = $(slotId);
+    var pool = $('anchors-shared');
+    var old = slot.querySelector('a');
+    if (old) pool.appendChild(old);
+    var a = pool.querySelector('a[data-key="' + key + '"]');
+    if (a) slot.appendChild(a);
+  }
+  function openFeedback(q) {
+    $('fb-mark').textContent = CIRCLE[q.ans - 1];
+    $('fb-t2').textContent = '정답 ' + CIRCLE[q.ans - 1] + ' (' + q.ans + '번)';
+    $('fb-concept').textContent = q.concept;
+    $('fb-solve').textContent = q.solve;
+    $('fb-trap').textContent = q.trap;
+    $('fb-src').textContent = srcLabel(q);
+    placeAnchor('fb-link-slot', anchorKey(q));
+    var isLast = run.idx >= run.ids.length - 1;
+    $('fb-next').textContent = isLast ? '결과 보기' : '다음 몬스터';
+    var fb = $('fb');
+    fb.hidden = false;
+    fbOpen = true;
+    requestAnimationFrame(function () { fb.classList.add('show'); });
+  }
+  function closeFeedback(silent) {
+    var fb = $('fb');
+    fb.classList.remove('show');
+    fbOpen = false;
+    fb.hidden = true;
+    var slot = $('fb-link-slot');
+    var old = slot.querySelector('a');
+    if (old) $('anchors-shared').appendChild(old);
+  }
+
+  /* ───────────── 결과 ───────────── */
+  function showResult() {
+    var total = run.ids.length;
+    var ratio = total ? run.correct / total : 0;
+    var grade = run.correct === total ? 'S' : ratio >= 0.8 ? 'A' : ratio >= 0.6 ? 'B' : 'C';
+
+    // 저장 (모드별 콤보·등급 + 클리어 기록)
+    var prevCombo = Number(lsGet(K.combo(run.mode)) || 0) || 0;
+    if (run.maxCombo > prevCombo) lsSet(K.combo(run.mode), String(run.maxCombo));
+    var prevGrade = lsGet(K.grade(run.mode));
+    if (!prevGrade || GRADE_RANK[grade] > (GRADE_RANK[prevGrade] || 0)) lsSet(K.grade(run.mode), grade);
+    var modeKey = K.clear(run.mode);
+    var prevClear = lsGet(modeKey);
+    var newRecord = !prevClear || GRADE_RANK[grade] > (GRADE_RANK[prevClear] || 0);
+    if (newRecord) lsSet(modeKey, grade);
+
+    // 화면
+    $('medal').className = 'medal ' + grade;
+    $('medal-letter').textContent = grade;
+    var titles = { S: '완벽한 격파!', A: '훌륭해요!', B: '한 층을 넘었어요!', C: '다시 한 번 도전!' };
+    $('res-title').textContent = titles[grade];
+    var sub = (MODES[run.mode].label) + ' · ' + total + '문항';
+    if (newRecord) sub += ' · 신기록!';
+    $('res-sub').textContent = sub;
+    $('res-correct').textContent = run.correct + ' / ' + total;
+    $('res-combo').textContent = run.maxCombo;
+    $('res-hearts').textContent = run.hearts;
+    $('res-exp').textContent = run.exp;
+
+    var chips = '';
+    run.wrong.forEach(function (id) {
+      var q = BY_ID[id];
+      chips += '<span class="wc">' + SUBJ[q.subj].ko + ' ' + EXAMS[q.exam].short + ' ' + q.no + '번 · 정답 ' + CIRCLE[q.ans - 1] + '</span>';
+    });
+    $('res-wrong').innerHTML = chips;
+
+    var rw = $('btn-retry-wrong');
+    rw.hidden = run.wrong.length === 0;
+    rw.textContent = '틀린 문제만 다시 도전 (' + run.wrong.length + '문항)';
+    show('view-result');
+    renderHome();
+  }
+
+  /* ───────────── 오답 도감 ───────────── */
+  function renderWrongBook() {
+    var ids = getWrongIds();
+    var list = $('wb-list');
+    $('wb-sub').textContent = ids.length ? (ids.length + '문항이 기다리고 있어요') : '틀린 문제는 자동으로 모여요';
+    $('btn-wb-clear').hidden = ids.length === 0;
+    $('btn-wb-clear').textContent = '도감 비우기';
+    if (!ids.length) {
+      list.innerHTML = '<div class="wb-empty">아직 오답이 없어요.<br>도전하면 틀린 문제가 여기 자동으로 모여요.</div>';
+      return;
+    }
+    var html = '';
+    ids.forEach(function (id) {
+      var q = BY_ID[id];
+      var u = SUBJ[q.subj];
+      var miss = 0;
+      try { miss = (JSON.parse(lsGet(K.wrong(id)) || '{}').c) || 1; } catch (e) { miss = 1; }
+      html +=
+        '<details class="wb-card" data-q="' + id + '">' +
+          '<summary>' +
+            '<span class="wb-idx" style="background:' + u.soft + ';color:' + u.color + '">' + q.no + '</span>' +
+            '<span class="wb-main">' +
+              '<span class="wb-t">' + u.ko + ' · ' + EXAMS[q.exam].short + ' · ' + q.unit + '</span>' +
+              '<span class="wb-s">' + q.no + '번 · ' + q.pts + '점 · ' + miss + '회 오답</span>' +
+            '</span>' +
+            '<span class="wb-ans">정답 ' + CIRCLE[q.ans - 1] + '</span>' +
+          '</summary>' +
+          '<div class="wb-body">' +
+            '<button class="qimg-btn" data-zoom="' + id + '" aria-label="문제 크게 보기"><img src="' + q.img + '" alt="' + srcLabel(q) + ' 문제" loading="lazy" /></button>' +
+            '<div class="fb-block"><span class="fb-label">핵심 개념</span><p>' + q.concept + '</p></div>' +
+            '<div class="fb-block solve"><span class="fb-label mint">풀이</span><p>' + q.solve + '</p></div>' +
+            '<div class="fb-block"><span class="fb-label gold">오답 포인트</span><p>' + q.trap + '</p></div>' +
+            '<div class="fb-meta"><span class="fb-src">' + srcLabel(q) + '</span><span class="wb-link-slot" data-slot="' + id + '"></span></div>' +
+          '</div>' +
+        '</details>';
+    });
+    list.innerHTML = html;
+    Array.prototype.forEach.call(list.querySelectorAll('details'), function (d) {
+      d.addEventListener('toggle', function () {
+        if (d.open) {
+          Array.prototype.forEach.call(list.querySelectorAll('details'), function (o) {
+            if (o !== d && o.open) o.open = false;
+          });
+          var q = BY_ID[d.getAttribute('data-q')];
+          placeAnchorAnywhere(d.querySelector('.wb-link-slot'), anchorKey(q));
+        } else {
+          var slot = d.querySelector('.wb-link-slot');
+          var a = slot && slot.querySelector('a');
+          if (a) $('anchors-shared').appendChild(a);
+        }
+      });
+    });
+    Array.prototype.forEach.call(list.querySelectorAll('[data-zoom]'), function (b) {
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        var q = BY_ID[b.getAttribute('data-zoom')];
+        openZoom(q);
+      });
+    });
+  }
+  function placeAnchorAnywhere(slotEl, key) {
+    if (!slotEl) return;
+    var pool = $('anchors-shared');
+    Array.prototype.forEach.call(document.querySelectorAll('#fb-link-slot a, .wb-link-slot a'), function (a) { pool.appendChild(a); });
+    var a = pool.querySelector('a[data-key="' + key + '"]');
+    if (a) slotEl.appendChild(a);
+  }
+
+  /* ───────────── 문제 확대 ───────────── */
+  function openZoom(q) {
+    $('zoom-img').src = q.img;
+    $('zoom-img').className = 'big';
+    $('zoom-fit').textContent = '화면에 맞추기';
+    $('zoom-hint').textContent = '좌우로 밀어서 문제 전체를 볼 수 있어요';
+    $('zoom-title').textContent = srcLabel(q);
+    $('zoom').hidden = false;
+    $('zoom-scroll').scrollTop = 0;
+    $('zoom-scroll').scrollLeft = 0;
+  }
+  function closeZoom() { $('zoom').hidden = true; }
+
+  /* ───────────── 출처 모달 ───────────── */
+  function buildInfoLinks() {
+    var box = $('info-links');
+    var pool = $('anchors-info-src');
+    Object.keys(EXAMS).forEach(function (k) {
+      var e = EXAMS[k];
+      var row = document.createElement('div');
+      row.className = 'src-row';
+      row.innerHTML = '<b>' + e.full + '</b><small>' + e.org + ' · ' + e.date + '</small>';
+      var links = document.createElement('div');
+      links.className = 'links';
+      ['ts', 'tg', 'kh'].forEach(function (s) {
+        var a = pool.querySelector('a[data-key="' + k + '|' + s + '"]');
+        if (a) links.appendChild(a);
+      });
+      row.appendChild(links);
+      box.appendChild(row);
+    });
+  }
+
+  /* ───────────── 이벤트 연결 ───────────── */
+  ['ts', 'tg', 'kh', 'all'].forEach(function (m) {
+    $('btn-' + m).addEventListener('click', function () { startRun(m); });
+  });
+  $('btn-wrong').addEventListener('click', function () { renderWrongBook(); show('view-wrong'); });
+  $('btn-wb-back').addEventListener('click', function () { renderHome(); show('view-home'); });
+  $('btn-info').addEventListener('click', function () { $('info').hidden = false; });
+  $('info-close').addEventListener('click', function () { $('info').hidden = true; });
+  $('info').addEventListener('click', function (e) { if (e.target === $('info')) $('info').hidden = true; });
+
+  $('choices').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.ch') : null;
+    if (!b || b.disabled) return;
+    choose(Number(b.getAttribute('data-i')));
+  });
+  $('fb-next').addEventListener('click', function () {
+    if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+    nextQuestion();
+  });
+  $('btn-quit').addEventListener('click', function () {
+    if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+    closeFeedback(true);
+    run = null; renderHome(); show('view-home');
+  });
+  $('btn-home').addEventListener('click', function () { renderHome(); show('view-home'); });
+  $('btn-again').addEventListener('click', function () { if (lastMode) startRun(lastMode); });
+  $('btn-retry-wrong').addEventListener('click', function () {
+    if (run && run.wrong.length) startRun('wrong', run.wrong.slice());
+  });
+  $('btn-wb-clear').addEventListener('click', function () {
+    var btn = $('btn-wb-clear');
+    if (btn.getAttribute('data-armed') === '1') {
+      getWrongIds().forEach(function (id) { lsDel(K.wrong(id)); });
+      btn.removeAttribute('data-armed');
+      renderWrongBook(); renderHome();
+      toast('오답 도감을 비웠어요');
+    } else {
+      btn.setAttribute('data-armed', '1');
+      btn.textContent = '한 번 더 누르면 모두 지워져요';
+      setTimeout(function () {
+        if (btn.getAttribute('data-armed') === '1') { btn.removeAttribute('data-armed'); btn.textContent = '도감 비우기'; }
+      }, 3200);
+    }
+  });
+
+  $('qimg-btn').addEventListener('click', function () {
+    if (!run) return;
+    openZoom(BY_ID[run.ids[run.idx]]);
+  });
+  $('qimg-wrap').addEventListener('click', function () {
+    if (!run) return;
+    openZoom(BY_ID[run.ids[run.idx]]);
+  });
+  $('zoom-fit').addEventListener('click', function () {
+    var img = $('zoom-img');
+    var big = img.classList.contains('big');
+    img.className = big ? 'fit' : 'big';
+    $('zoom-fit').textContent = big ? '크게 보기' : '화면에 맞추기';
+    $('zoom-hint').textContent = big ? '화면 폭에 맞춘 크기예요 — 더 크게 보려면 [크게 보기]' : '좌우로 밀어서 문제 전체를 볼 수 있어요';
+    $('zoom-scroll').scrollLeft = 0;
+  });
+  $('zoom-close').addEventListener('click', closeZoom);
+  $('zoom').addEventListener('click', function (e) { if (e.target === $('zoom')) closeZoom(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeZoom(); $('info').hidden = true; return; }
+    if ($('view-battle').hidden || fbOpen) return;
+    if (e.key >= '1' && e.key <= '5') choose(Number(e.key));
+  });
+
+  /* ───────────── 시작 ───────────── */
+  buildInfoLinks();
+  renderHome();
+  show('view-home');
+})();
+</script>
+</body>
+</html>
